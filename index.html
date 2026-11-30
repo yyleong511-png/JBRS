@@ -835,6 +835,10 @@
   .rc-item button{min-height:30px;font-size:11.5px;padding:3px 9px;border-radius:8px;border:1px solid var(--rose-deep);background:var(--paper);color:var(--rose-deep);cursor:pointer;white-space:nowrap;margin-top:4px;}
   .btn-auto{width:100%;min-height:46px;margin-top:6px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--rose-deep),#B77A5E);color:#fff;font-size:15px;font-weight:600;cursor:pointer;}
   .rc-item .in{color:var(--green);} .rc-item .out{color:var(--loss);}
+  .epf-box h3{margin:0 0 4px;font-size:15px;} .epf-box .epf-big{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--rose-deep);}
+  .epf-box .epf-bar{height:8px;border-radius:6px;background:var(--ivory);overflow:hidden;margin:8px 0 4px;} .epf-box .epf-bar i{display:block;height:100%;background:var(--green);}
+  .epf-box ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--ink-soft);} .epf-box details summary{cursor:pointer;font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .epf-box .btn-row{margin-top:10px;} .epf-box .btn-row button{min-height:38px;font-size:13px;}
   .rm-box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow);}
   .rm-box h3{margin:0 0 4px;font-size:14px;}
   .rm-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);}
@@ -937,6 +941,7 @@
       <button type="button" class="hs-cell" data-hs="month"><div class="hs-two"><div class="hs-val pos" id="hsMonth">RM 0</div><div class="hs-val neg" id="hsSpend">− RM 0</div></div><div class="hs-lab"><span data-t="hsMonth">本月赚 / 花</span> ›</div></button>
     </div>
     <div class="rm-box" id="homeRemind" style="display:none;"></div>
+    <div class="rm-box epf-box" id="homeEpf"></div>
     <div class="home-grid">
       <button class="home-card wide" data-nav="personal" style="order:1;">
         <div class="hc-icon">🏠</div>
@@ -2098,7 +2103,14 @@
       cardPerTitle:'个人开销', cardPerDesc:'房租、水电、食物、娱乐，和收到的租金放在一起看，每笔都可以选用哪个钱包付或收', title_personal:'个人开销',
       per_s_in:'收到的租金', per_s_out:'付出去', per_s_net:'净额', per_new:'记一笔', per_edit:'修改这一笔', per_note_ph:'例如：11 月房租 / 租客 Amy / TNB 10 月账单',
       per_life:'本月总收入：工作 {w} + 租金 {r}，减个人开销 {o}，剩下 {l}', per_l_walletIn:'钱进了哪个钱包', per_notYet:'这个月还没记', per_empty:'这个月还没有记录',
-      per_t_rentin:'收到租金', per_t_rent:'房租', per_t_elec:'电费', per_t_water:'水费', per_t_net:'网络', per_t_phone:'手机费', per_t_food:'食物', per_t_fun:'娱乐', per_t_living:'生活用品',
+      per_t_rentin:'收到租金', per_t_rent:'房租', per_t_elec:'电费', per_t_water:'水费', per_t_net:'网络', per_t_phone:'手机费', per_t_food:'食物', per_t_fun:'娱乐', per_t_living:'生活用品', per_t_epf:'存 EPF', epf_h:'🏦 这个月存 EPF（AI 分析）', epf_suggest:'建议这个月存进自己的 EPF', epf_already:'这个月已存 {x}（建议共 {s}）', epf_done:'✅ 这个月已经存了 {x}，够了！',
+      epf_bar:'今年已存 {p} / {g} · 政府奖励已拿 {e}', epf_why:'为什么是这个数字？', epf_inc:'本月接案收到 {x}', epf_trend:'（上个月 {p}，{c}）',
+      epf_rate:'按收入的 {r}% 存 = {x}（跟打工的员工自付比例一样）', epf_goal:'今年已存 {p}，政府 20% 奖励已拿 {e}；再存 {l} 就能拿满 RM 500，剩 {n} 个月 → 每月 {m}',
+      epf_goalDone:'今年已存 {p}，政府 RM 500 奖励已经拿满 🎉 之后多存的是为自己存', epf_noInc:'这个月还没有接案收入入账，等客人付款后再存就好',
+      epf_bonus:'🎁 想拿满政府奖励：这个月再存 {m}，政府会多给你 {b}（等于马上赚 20%）',
+      epf_wes:'Wes 的薪水 {x} 是打工收入，公司应该已经帮你扣 EPF，所以没算进去', epf_rateBtn:'{r}%', epf_rateAsk:'每个月存接案收入的几 %？（员工一般是 11%）',
+      epf_log:'✅ 记录已存', epf_logAsk:'这次存了多少进 EPF？', epf_fromWallet:'从哪个钱包转出？', epf_logged:'已记录存 EPF {x}',
+      epf_note:'Freelance 不强制缴 EPF，这是自愿的 i-Saraan（KWSP App 就能存）。60 岁以下每年存满 RM 2,500，政府加 20%（每年最多 RM 500，一生最多 RM 5,000）。存的 EPF 报税可扣除（EPF 最多 RM 4,000，和人寿保险合计 RM 7,000）。规则以 KWSP 最新公告为准。',
       mv_btn:'更改源头', mv_title:'把这一笔搬去哪里？', mv_pickCat:'选一个分类', mv_done:'已搬去「{d}」', mv_docLinked:'这笔是单据里的车费，请到单据里修改',
       mv_to_inv:'投资 / 支出', mv_to_inv_s:'工作相关的花费，会算进回本和花钱分析', mv_to_per_out:'个人开销', mv_to_per_out_s:'房租、水电、网络、手机、食物、娱乐等个人开销',
       mv_to_per_in:'个人开销 · 收到租金', mv_to_per_in_s:'租客给的租金', mv_to_pt:'外接 Part Time', mv_to_pt_s:'当作一份已收到钱的外接工作', mv_to_wtx:'钱包收入', mv_to_wtx_s:'只记在钱包对账里的收入',
@@ -2418,7 +2430,14 @@
       cardPerTitle:'Personal', cardPerDesc:'Rent, electricity, water and the rent you collect in one place — each linked to a wallet', title_personal:'Personal',
       per_s_in:'Rent collected', per_s_out:'Paid out', per_s_net:'Net', per_new:'Log one', per_edit:'Edit entry', per_note_ph:'e.g. November rent / tenant Amy / TNB October bill',
       per_life:'Income this month: work {w} + rent {r}, minus personal {o}, leaves {l}', per_l_walletIn:'Which wallet did it go into', per_notYet:'not logged yet', per_empty:'Nothing logged this month',
-      per_t_rentin:'Rent collected', per_t_rent:'Rent', per_t_elec:'Electricity', per_t_water:'Water', per_t_net:'Internet', per_t_phone:'Phone', per_t_food:'Food', per_t_fun:'Fun', per_t_living:'Household',
+      per_t_rentin:'Rent collected', per_t_rent:'Rent', per_t_elec:'Electricity', per_t_water:'Water', per_t_net:'Internet', per_t_phone:'Phone', per_t_food:'Food', per_t_fun:'Fun', per_t_living:'Household', per_t_epf:'EPF savings', epf_h:'🏦 EPF this month (AI analysis)', epf_suggest:'Suggested to put into your own EPF this month', epf_already:'Already saved {x} this month (suggested {s} in total)', epf_done:'✅ You saved {x} this month — that is enough!',
+      epf_bar:'Saved this year {p} / {g} · government bonus earned {e}', epf_why:'Why this number?', epf_inc:'Freelance income received this month: {x}', epf_trend:' (last month {p}, {c})',
+      epf_rate:'{r}% of income = {x} (same as an employee\'s own share)', epf_goal:'Saved {p} this year, bonus earned {e}; save {l} more for the full RM 500 — {n} months left → {m} a month',
+      epf_goalDone:'Saved {p} this year — the RM 500 bonus is maxed 🎉 anything more is extra savings', epf_noInc:'No freelance income received yet this month — save once clients pay',
+      epf_bonus:'🎁 For the full government bonus: save {m} more this month and get {b} added (an instant 20%)',
+      epf_wes:'Wes pay {x} is employment — the company should already deduct EPF, so it is left out', epf_rateBtn:'{r}%', epf_rateAsk:'What % of freelance income to save each month? (employees pay 11%)',
+      epf_log:'✅ Log a payment', epf_logAsk:'How much did you put into EPF?', epf_fromWallet:'Paid from which wallet?', epf_logged:'Logged EPF {x}',
+      epf_note:'EPF is not compulsory for freelancers — this is the voluntary i-Saraan scheme (pay in the KWSP app). Under 60 and saving RM 2,500 a year earns a 20% government top-up (max RM 500 a year, RM 5,000 lifetime). EPF is tax-deductible (up to RM 4,000; RM 7,000 together with life insurance). Check KWSP for the latest rules.',
       mv_btn:'Change source', mv_title:'Move this to…', mv_pickCat:'Pick a category', mv_done:'Moved to "{d}"', mv_docLinked:'This is a document\'s cost — change it in the document',
       mv_to_inv:'Investments', mv_to_inv_s:'Work spending, counted in payback and the analysis', mv_to_per_out:'Personal', mv_to_per_out_s:'Rent, utilities, internet, phone and other personal costs',
       mv_to_per_in:'Personal · rent collected', mv_to_per_in_s:'Rent from tenants', mv_to_pt:'Outside part time', mv_to_pt_s:'As a paid outside gig', mv_to_wtx:'Wallet income', mv_to_wtx_s:'Income kept only in the wallets',
@@ -6476,7 +6495,7 @@
   // ============================================================
   const PER_TYPES = [
     { k:'rentin', e:'💰', dir:'in' }, { k:'rent', e:'🏠', dir:'out' }, { k:'elec', e:'⚡', dir:'out' },
-    { k:'water', e:'💧', dir:'out' }, { k:'net', e:'🌐', dir:'out' }, { k:'phone', e:'📱', dir:'out' }, { k:'food', e:'🍱', dir:'out' }, { k:'fun', e:'🎉', dir:'out' }, { k:'living', e:'🧺', dir:'out' }];
+    { k:'water', e:'💧', dir:'out' }, { k:'net', e:'🌐', dir:'out' }, { k:'phone', e:'📱', dir:'out' }, { k:'food', e:'🍱', dir:'out' }, { k:'fun', e:'🎉', dir:'out' }, { k:'living', e:'🧺', dir:'out' }, { k:'epf', e:'🏦', dir:'out' }];
   const perType = k => PER_TYPES.find(t => t.k === k) || PER_TYPES[1];
   const perLabel = k => perType(k).e + ' ' + (T()['per_t_' + k] || k);
   const PER = { month: todayStr().slice(0,7), editId:null, type:'rent', wallet:null };
@@ -6974,8 +6993,67 @@
   // ============================================================
   // home + routing
   // ============================================================
+  // ============================================================
+  // 🏦 EPF (i-Saraan) — how much to put into her own EPF this month
+  // ============================================================
+  const EPF_GOAL = 2500, EPF_MATCH = 0.2, EPF_MATCH_MAX = 500;
+  let epfCfg = readJSON('jl.epf', null) || { rate:11 };
+  const saveEpf = () => { localStorage.setItem('jl.epf', JSON.stringify(epfCfg)); saveBackup(); };
+  function epfAnalysis(){
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    const ym = `${y}-${pad2(m + 1)}`, pd = new Date(y, m - 1, 1), pym = `${pd.getFullYear()}-${pad2(pd.getMonth() + 1)}`;
+    const t = sourceTotals(ds => String(ds || '').startsWith(ym)), tp = sourceTotals(ds => String(ds || '').startsWith(pym));
+    const free = t.dRecv + t.pRecv, freePrev = tp.dRecv + tp.pRecv;   // Wes is a job: the employer handles EPF there
+    const epf = personalEntries.filter(x => x.type === 'epf');
+    const paidMonth = epf.filter(x => String(x.date || '').startsWith(ym)).reduce((a, x) => a + (x.amount || 0), 0);
+    const paidYear = epf.filter(x => String(x.date || '').startsWith(String(y))).reduce((a, x) => a + (x.amount || 0), 0);
+    const r2 = v => Math.round(v * 100) / 100;
+    const byRate = r2(free * (epfCfg.rate || 0) / 100);
+    const monthsLeft = 12 - m, before = paidYear - paidMonth;
+    const pace = r2(Math.max(0, EPF_GOAL - before) / monthsLeft);
+    const suggest = Math.ceil(byRate);
+    return { ym, free, freePrev, wes: t.wRecv, paidMonth: r2(paidMonth), paidYear: r2(paidYear), byRate, pace, suggest,
+      left: Math.max(0, r2(suggest - paidMonth)), monthsLeft, goalLeft: r2(Math.max(0, EPF_GOAL - paidYear)),
+      earned: r2(Math.min(EPF_MATCH_MAX, paidYear * EPF_MATCH)) };
+  }
+  function renderEpf(){
+    const a = epfAnalysis(), L = T();
+    const done = a.left <= 0 && a.paidMonth > 0;
+    const trend = a.freePrev > 0 ? Math.round((a.free - a.freePrev) / a.freePrev * 100) : null;
+    const pts = [];
+    pts.push(L.epf_inc.replace('{x}', fmt(a.free)) + (trend != null ? L.epf_trend.replace('{p}', fmt(a.freePrev)).replace('{c}', (trend >= 0 ? '↑' : '↓') + Math.abs(trend) + '%') : ''));
+    pts.push(L.epf_rate.replace('{r}', epfCfg.rate).replace('{x}', fmt(a.byRate)));
+    pts.push(a.goalLeft > 0 ? L.epf_goal.replace('{p}', fmt(a.paidYear)).replace('{e}', fmt(a.earned)).replace('{l}', fmt(a.goalLeft)).replace('{n}', a.monthsLeft).replace('{m}', fmt(a.pace))
+                            : L.epf_goalDone.replace('{p}', fmt(a.paidYear)));
+    if(a.wes > 0) pts.push(L.epf_wes.replace('{x}', fmt(a.wes)));
+    $('homeEpf').innerHTML = `<h3>${esc(L.epf_h)}</h3>
+      ${a.suggest <= 0 && a.paidMonth <= 0 ? `<div style="font-size:13px;">${esc(L.epf_noInc)}</div>` : done ? `<div style="font-size:14px;">${esc(L.epf_done.replace('{x}', fmt(a.paidMonth)))}</div>`
+             : `<div style="font-size:12.5px;color:var(--ink-soft);">${esc(L.epf_suggest)}</div><div class="epf-big">${esc(fmt(a.left))}</div>
+                ${a.paidMonth > 0 ? `<div style="font-size:12px;color:var(--ink-soft);">${esc(L.epf_already.replace('{x}', fmt(a.paidMonth)).replace('{s}', fmt(a.suggest)))}</div>` : ''}`}
+      ${a.goalLeft > 0 && a.pace > Math.max(0, a.paidMonth) ? `<div style="font-size:12.5px;margin-top:6px;background:#EDF2ED;border-radius:8px;padding:6px 9px;">${esc(L.epf_bonus.replace('{m}', fmt(Math.ceil(a.pace - a.paidMonth))).replace('{b}', fmt(Math.round(Math.ceil(a.pace - a.paidMonth) * EPF_MATCH * 100) / 100)))}</div>` : ''}
+      <div class="epf-bar"><i style="width:${Math.min(100, a.paidYear / EPF_GOAL * 100).toFixed(1)}%"></i></div>
+      <div style="font-size:11.5px;color:var(--ink-soft);">${esc(L.epf_bar.replace('{p}', fmt(a.paidYear)).replace('{g}', fmt(EPF_GOAL)).replace('{e}', fmt(a.earned)))}</div>
+      <details><summary>${esc(L.epf_why)}</summary><ul>${pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p style="font-size:11.5px;color:var(--ink-mute);line-height:1.6;margin:6px 0 0;">${esc(L.epf_note)}</p></details>
+      <div class="btn-row"><button class="ghost" id="epfRate">⚙️ ${esc(L.epf_rateBtn.replace('{r}', epfCfg.rate))}</button><button class="primary" id="epfLog">${esc(L.epf_log)}</button></div>`;
+  }
+  $('homeEpf').addEventListener('click', ev => {
+    if(ev.target.closest('#epfRate')){
+      const v = prompt(T().epf_rateAsk, String(epfCfg.rate)); if(v == null) return;
+      const n = Number(String(v).replace('%', '').trim()); if(!isFinite(n) || n < 0 || n > 100) return;
+      epfCfg.rate = Math.round(n * 10) / 10; saveEpf(); renderEpf(); return;
+    }
+    if(ev.target.closest('#epfLog')){
+      const a = epfAnalysis();
+      const v = prompt(T().epf_logAsk, String(a.left || a.suggest || '')); if(v == null) return;
+      const amt = Math.round(num(v) * 100) / 100; if(!(amt > 0)) return;
+      const put = w => { personalEntries.push({ id:uid(), createdAt:Date.now(), date:todayStr(), type:'epf', amount:amt, note:'EPF i-Saraan', wallet:w }); savePersonal(); renderEpf(); toast(T().epf_logged.replace('{x}', fmt(amt))); };
+      if(!wallets.length){ put(''); return; }
+      askSheet(T().epf_fromWallet, wallets.map(w => ({ value:w.id, label:w.name })).concat([{ value:'__none', label:T().inc_none }]), w => put(w === '__none' ? '' : w));
+    }
+  });
   function refreshHome(){
-    renderReminders();
+    renderReminders(); renderEpf();
     const now = new Date();
     const mStart = toStr(new Date(now.getFullYear(), now.getMonth(), 1));
     const mEnd = toStr(new Date(now.getFullYear(), now.getMonth()+1, 0));
