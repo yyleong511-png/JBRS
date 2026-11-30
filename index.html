@@ -835,7 +835,13 @@
   .rc-item button{min-height:30px;font-size:11.5px;padding:3px 9px;border-radius:8px;border:1px solid var(--rose-deep);background:var(--paper);color:var(--rose-deep);cursor:pointer;white-space:nowrap;margin-top:4px;}
   .btn-auto{width:100%;min-height:46px;margin-top:6px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--rose-deep),#B77A5E);color:#fff;font-size:15px;font-weight:600;cursor:pointer;}
   .rc-item .in{color:var(--green);} .rc-item .out{color:var(--loss);}
-  .epf-box h3{margin:0 0 4px;font-size:15px;} .epf-box .epf-big{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--rose-deep);}
+  .epf-box h3{margin:0 0 4px;font-size:15px;}
+  .debt-one{padding-top:8px;} .debt-one + .debt-one{border-top:1px dashed var(--line);margin-top:10px;}
+  .debt-opts{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+  .debt-opt{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border-radius:10px;padding:9px 10px;cursor:pointer;font-size:13px;}
+  .debt-opt > input{width:20px;height:20px;flex:none;margin-top:1px;} .debt-opt span{flex:1;min-width:0;} .debt-opt b{font-family:'IBM Plex Mono',monospace;margin-left:6px;color:var(--rose-deep);}
+  .debt-opt small{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px;} .debt-opt .debt-own{display:block;width:100%;margin-top:6px;min-height:38px;}
+  .debt-wallet{min-height:34px;font-size:12.5px;} .epf-box .epf-big{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--rose-deep);}
   .epf-box .epf-bar{height:8px;border-radius:6px;background:var(--ivory);overflow:hidden;margin:8px 0 4px;} .epf-box .epf-bar i{display:block;height:100%;background:var(--green);}
   .epf-box ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--ink-soft);} .epf-box details summary{cursor:pointer;font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
   .epf-box .btn-row{margin-top:10px;} .epf-box .btn-row button{min-height:38px;font-size:13px;}
@@ -942,6 +948,7 @@
     </div>
     <div class="rm-box" id="homeRemind" style="display:none;"></div>
     <div class="rm-box epf-box" id="homeEpf"></div>
+    <div class="rm-box epf-box debt-box" id="homeDebt" style="display:none;"></div>
     <div class="home-grid">
       <button class="home-card wide" data-nav="personal" style="order:1;">
         <div class="hc-icon">🏠</div>
@@ -2103,7 +2110,15 @@
       cardPerTitle:'个人开销', cardPerDesc:'房租、水电、食物、娱乐，和收到的租金放在一起看，每笔都可以选用哪个钱包付或收', title_personal:'个人开销',
       per_s_in:'收到的租金', per_s_out:'付出去', per_s_net:'净额', per_new:'记一笔', per_edit:'修改这一笔', per_note_ph:'例如：11 月房租 / 租客 Amy / TNB 10 月账单',
       per_life:'本月总收入：工作 {w} + 租金 {r}，减个人开销 {o}，剩下 {l}', per_l_walletIn:'钱进了哪个钱包', per_notYet:'这个月还没记', per_empty:'这个月还没有记录',
-      per_t_rentin:'收到租金', per_t_rent:'房租', per_t_elec:'电费', per_t_water:'水费', per_t_net:'网络', per_t_phone:'手机费', per_t_food:'食物', per_t_fun:'娱乐', per_t_living:'生活用品', per_t_epf:'存 EPF', epf_h:'🏦 这个月存 EPF（AI 分析）', epf_suggest:'建议这个月存进自己的 EPF', epf_already:'这个月已存 {x}（建议共 {s}）', epf_done:'✅ 这个月已经存了 {x}，够了！',
+      per_t_rentin:'收到租金', per_t_rent:'房租', per_t_elec:'电费', per_t_water:'水费', per_t_net:'网络', per_t_phone:'手机费', per_t_food:'食物', per_t_fun:'娱乐', per_t_living:'生活用品', per_t_epf:'存 EPF', per_t_debt:'还私人欠款', debt_h:'💳 私人欠款', debt_clear:'还清了', debt_prog:'原本欠 {t} · 已还 {p}', debt_paidM:'✅ 这个月已还 {x}',
+      debt_opt1:'推荐还款数目：', debt_opt1Sub:'打勾 = 已经还了这个数目', debt_sugDone:'这个月的推荐数目已经还了 👍 有余钱可以用下面多还', debt_opt1Rest:'本月推荐共 {s}，这是还差的；打勾 = 已还', debt_opt2:'另外还款数额：', debt_opt2Sub:'先填数目，再打勾 = 已经还了这个数目', debt_ownPh:'输入还了多少', debt_ownNeed:'先填还了多少，再打勾',
+      debt_from:'从哪个户口还：', debt_why:'AI 分析：为什么推荐这个数目？', debt_a1:'这个月收到 {i}，已花 {s}（不算 EPF 和还款），剩 {f}',
+      debt_a2:'建议拿剩下的 {p}% 还款 = {x}，其余留给生活费和紧急用', debt_a2none:'这个月收入还不够付开销，先不建议还，等收款后再看', debt_a3:'每个月还 {x} 的话，大约 {n} 个月还清',
+      debt_a4:'月底收入还会变，数字会跟着更新；先还推荐数目，有余钱再用「另外还款」多还', debt_pctBtn:'用剩余的 {p}%', debt_pctAsk:'每月拿剩下的钱的几 % 来还？', debt_edit:'✏️ 改欠款总数',
+      debt_editAsk:'「{n}」原本一共欠多少？（填 0 = 删除这笔欠款）', debt_rmAsk:'删除「{n}」这笔欠款？还款记录会留在个人开销里', debt_log:'📒 还款记录（{n}）', debt_noLog:'还没有还款记录',
+      debt_delAsk:'删除这笔还款记录？', debt_add:'➕ 新增私人欠款', debt_nameAsk:'欠谁的？（例如：傅太）', debt_totalAsk:'一共欠「{n}」多少钱？',
+      debt_move:'「{n}」现在是钱包里的欠款（{x}），每次更新余额时还款记录会被重新计算。', debt_moveBtn:'把「{n}」搬到私人欠款，独立记录还款', debt_moveAsk:'把「{n}」欠的 {x} 搬到私人欠款？\n以后还款记录会单独保存，更新其他银行余额也不会影响。\n（「{n}」会从钱包列表移除）', debt_moved:'「{n}」已搬到私人欠款',
+      debt_confirm:'确认已还 {n} {x}（从 {w}）？', debt_done:'已记录还款 {x}，还欠 {l}', epf_h:'🏦 这个月存 EPF（AI 分析）', epf_suggest:'建议这个月存进自己的 EPF', epf_already:'这个月已存 {x}（建议共 {s}）', epf_done:'✅ 这个月已经存了 {x}，够了！',
       epf_bar:'今年已存 {p} / {g} · 政府奖励已拿 {e}', epf_why:'为什么是这个数字？', epf_inc:'本月接案收到 {x}', epf_trend:'（上个月 {p}，{c}）',
       epf_rate:'按收入的 {r}% 存 = {x}（跟打工的员工自付比例一样）', epf_goal:'今年已存 {p}，政府 20% 奖励已拿 {e}；再存 {l} 就能拿满 RM 500，剩 {n} 个月 → 每月 {m}',
       epf_goalDone:'今年已存 {p}，政府 RM 500 奖励已经拿满 🎉 之后多存的是为自己存', epf_noInc:'这个月还没有接案收入入账，等客人付款后再存就好',
@@ -2430,7 +2445,15 @@
       cardPerTitle:'Personal', cardPerDesc:'Rent, electricity, water and the rent you collect in one place — each linked to a wallet', title_personal:'Personal',
       per_s_in:'Rent collected', per_s_out:'Paid out', per_s_net:'Net', per_new:'Log one', per_edit:'Edit entry', per_note_ph:'e.g. November rent / tenant Amy / TNB October bill',
       per_life:'Income this month: work {w} + rent {r}, minus personal {o}, leaves {l}', per_l_walletIn:'Which wallet did it go into', per_notYet:'not logged yet', per_empty:'Nothing logged this month',
-      per_t_rentin:'Rent collected', per_t_rent:'Rent', per_t_elec:'Electricity', per_t_water:'Water', per_t_net:'Internet', per_t_phone:'Phone', per_t_food:'Food', per_t_fun:'Fun', per_t_living:'Household', per_t_epf:'EPF savings', epf_h:'🏦 EPF this month (AI analysis)', epf_suggest:'Suggested to put into your own EPF this month', epf_already:'Already saved {x} this month (suggested {s} in total)', epf_done:'✅ You saved {x} this month — that is enough!',
+      per_t_rentin:'Rent collected', per_t_rent:'Rent', per_t_elec:'Electricity', per_t_water:'Water', per_t_net:'Internet', per_t_phone:'Phone', per_t_food:'Food', per_t_fun:'Fun', per_t_living:'Household', per_t_epf:'EPF savings', per_t_debt:'Loan repayment', debt_h:'💳 Private loans', debt_clear:'Paid off', debt_prog:'Owed {t} · repaid {p}', debt_paidM:'✅ Repaid {x} this month',
+      debt_opt1:'Suggested repayment:', debt_opt1Sub:'Tick = you have paid this amount', debt_sugDone:'This month\'s suggestion is paid 👍 pay extra below if you can', debt_opt1Rest:'Suggested {s} this month — this is what is left; tick = paid', debt_opt2:'Other amount:', debt_opt2Sub:'Type the amount, then tick = you have paid it', debt_ownPh:'Amount you paid', debt_ownNeed:'Type how much you paid first, then tick',
+      debt_from:'Paid from:', debt_why:'AI analysis: why this amount?', debt_a1:'Received {i} this month, spent {s} (EPF and repayments left out), {f} left',
+      debt_a2:'Use {p}% of what is left = {x}; keep the rest for living costs and emergencies', debt_a2none:'Income does not cover spending yet this month — wait until clients pay', debt_a3:'At {x} a month it is paid off in about {n} months',
+      debt_a4:'The figure updates as the month goes on; pay the suggestion first and use Other amount for extra', debt_pctBtn:'{p}% of what is left', debt_pctAsk:'What % of the money left each month goes to this loan?', debt_edit:'✏️ Change total owed',
+      debt_editAsk:'How much was owed to {n} in total? (0 = delete this loan)', debt_rmAsk:'Delete the loan to {n}? Repayments stay in personal expenses', debt_log:'📒 Repayment log ({n})', debt_noLog:'No repayments yet',
+      debt_delAsk:'Delete this repayment?', debt_add:'➕ Add a private loan', debt_nameAsk:'Who do you owe? (e.g. Mrs Foo)', debt_totalAsk:'How much do you owe {n} in total?',
+      debt_move:'{n} is a wallet debt ({x}); refreshing balances recalculates its history.', debt_moveBtn:'Move {n} to private loans with its own repayment log', debt_moveAsk:'Move the {x} owed to {n} into private loans?\nRepayments will be kept on their own and refreshing other balances will not affect them.\n({n} will be removed from the wallet list)', debt_moved:'{n} moved to private loans',
+      debt_confirm:'Confirm you paid {n} {x} (from {w})?', debt_done:'Repayment {x} logged, {l} left', epf_h:'🏦 EPF this month (AI analysis)', epf_suggest:'Suggested to put into your own EPF this month', epf_already:'Already saved {x} this month (suggested {s} in total)', epf_done:'✅ You saved {x} this month — that is enough!',
       epf_bar:'Saved this year {p} / {g} · government bonus earned {e}', epf_why:'Why this number?', epf_inc:'Freelance income received this month: {x}', epf_trend:' (last month {p}, {c})',
       epf_rate:'{r}% of income = {x} (same as an employee\'s own share)', epf_goal:'Saved {p} this year, bonus earned {e}; save {l} more for the full RM 500 — {n} months left → {m} a month',
       epf_goalDone:'Saved {p} this year — the RM 500 bonus is maxed 🎉 anything more is extra savings', epf_noInc:'No freelance income received yet this month — save once clients pay',
@@ -2809,7 +2832,7 @@
   function saveBackup(){
     try{
       const arr = readJSON(BAK_KEY, []);
-      arr.unshift({at: Date.now(), docs, biz, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries});
+      arr.unshift({at: Date.now(), docs, biz, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts});
       localStorage.setItem(BAK_KEY, JSON.stringify(arr.slice(0, 5)));
     }catch(e){}
   }
@@ -2899,6 +2922,9 @@
   let walletTx = readJSON('jl.wallettx', null) || [];
   // each time balances are set again: per wallet, the period it closed and how far off it was
   let walletResets = readJSON('jl.walletresets', null) || [];
+  // private loans (e.g. owed to a person): kept apart from wallets so balance refreshes never touch them
+  let debts = readJSON('jl.debts', null) || [];
+  function saveDebts(){ localStorage.setItem('jl.debts', JSON.stringify(debts)); saveBackup(); }
   if(!Array.isArray(wallets)) wallets = [
     { id:'cimb', name:'CIMB Bank', balance:0, setAt:0, credit:false },
     { id:'tng', name:"Touch 'n Go eWallet", balance:0, setAt:0, credit:false },
@@ -4312,7 +4338,7 @@
   }
   $('btnExport').addEventListener('click', () => {
     download(`jl-backstage-backup-${todayStr()}.json`,
-      JSON.stringify({app:'jl-backstage', version:7, exportedAt:new Date().toISOString(), biz, docs, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries}, null, 2),
+      JSON.stringify({app:'jl-backstage', version:7, exportedAt:new Date().toISOString(), biz, docs, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts}, null, 2),
       'application/json');
     toast(T().exported);
   });
@@ -4344,6 +4370,7 @@
         if(Array.isArray(data.wes)){ wesEntries = data.wes; saveWes(); }
         if(Array.isArray(data.wesPaid)){ wesPaidMonths = data.wesPaid; wesPaidDates = data.wesPaidDates || {}; wesPaidWallets = data.wesPaidWallets || {}; wesActual = data.wesActual || {}; saveWesPaid(); }
         if(Array.isArray(data.personal)){ personalEntries = data.personal; savePersonal(); }
+        if(Array.isArray(data.debts)){ debts = data.debts; saveDebts(); }
         if(Array.isArray(data.ptCats)){ ptCustomCats = data.ptCats; savePtCats(); }
         if(Array.isArray(data.parttime)){ ptEntries = data.parttime; savePt(); }
         if(data.rates && typeof data.rates === 'object'){ rates = Object.assign({}, RATE_DEFAULTS, data.rates); saveRates(); }
@@ -5987,10 +6014,10 @@
     });
     return Math.round(b*100)/100;
   }
-  const walletTotal = () => wallets.reduce((a,w) => a + walletBal(w), 0);
+  const walletTotal = () => wallets.reduce((a,w) => a + walletBal(w), 0) - debtsLeft();
   // money actually sitting in accounts (credit wallets such as Atome left out)
   const walletGross = () => wallets.filter(w => !w.credit).reduce((a,w) => a + walletBal(w), 0);
-  const walletOwed = () => wallets.filter(w => w.credit).reduce((a,w) => a + Math.max(0, -walletBal(w)), 0);
+  const walletOwed = () => wallets.filter(w => w.credit).reduce((a,w) => a + Math.max(0, -walletBal(w)), 0) + debtsLeft();
   // which total to show: 'net' (after amounts owed) or 'gross'; remembered on this phone
   let wlMode = 'net'; try{ wlMode = localStorage.getItem('jl.wltotal') === 'gross' ? 'gross' : 'net'; }catch(e){}
   const walletShown = () => wlMode === 'gross' ? walletGross() : walletTotal();
@@ -6495,7 +6522,7 @@
   // ============================================================
   const PER_TYPES = [
     { k:'rentin', e:'💰', dir:'in' }, { k:'rent', e:'🏠', dir:'out' }, { k:'elec', e:'⚡', dir:'out' },
-    { k:'water', e:'💧', dir:'out' }, { k:'net', e:'🌐', dir:'out' }, { k:'phone', e:'📱', dir:'out' }, { k:'food', e:'🍱', dir:'out' }, { k:'fun', e:'🎉', dir:'out' }, { k:'living', e:'🧺', dir:'out' }, { k:'epf', e:'🏦', dir:'out' }];
+    { k:'water', e:'💧', dir:'out' }, { k:'net', e:'🌐', dir:'out' }, { k:'phone', e:'📱', dir:'out' }, { k:'food', e:'🍱', dir:'out' }, { k:'fun', e:'🎉', dir:'out' }, { k:'living', e:'🧺', dir:'out' }, { k:'epf', e:'🏦', dir:'out' }, { k:'debt', e:'💳', dir:'out' }];
   const perType = k => PER_TYPES.find(t => t.k === k) || PER_TYPES[1];
   const perLabel = k => perType(k).e + ' ' + (T()['per_t_' + k] || k);
   const PER = { month: todayStr().slice(0,7), editId:null, type:'rent', wallet:null };
@@ -7052,8 +7079,114 @@
       askSheet(T().epf_fromWallet, wallets.map(w => ({ value:w.id, label:w.name })).concat([{ value:'__none', label:T().inc_none }]), w => put(w === '__none' ? '' : w));
     }
   });
+  // ============================================================
+  // 💳 private loans — suggested repayment from this month's money, and a repayment log
+  // ============================================================
+  const debtPays = d => personalEntries.filter(x => x.type === 'debt' && (x.debtId === d.id || (!x.debtId && debts.length === 1))).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const debtPaid = d => Math.round(debtPays(d).reduce((a, x) => a + (x.amount || 0), 0) * 100) / 100;
+  const debtLeft = d => Math.max(0, Math.round(((d.total || 0) - debtPaid(d)) * 100) / 100);
+  function debtsLeft(){ return debts.reduce((a, d) => a + debtLeft(d), 0); }
+  const DEBT = { custom:{} };
+  function debtAnalysis(d){
+    const now = new Date(), ym = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+    const inM = ds => String(ds || '').startsWith(ym);
+    const income = sourceTotals(inM).recv;
+    const spentPer = personalEntries.filter(x => inM(x.date) && perType(x.type).dir === 'out' && x.type !== 'debt' && x.type !== 'epf').reduce((a, x) => a + (x.amount || 0), 0);
+    const spentWork = invEntries.filter(x => inM(x.date)).reduce((a, x) => a + (x.amount || 0), 0);
+    const spent = spentPer + spentWork, free = income - spent;
+    const pct = d.pct || 30, left = debtLeft(d);
+    let sug = free > 0 ? Math.floor(free * pct / 100 / 10) * 10 : 0;
+    if(free > 0 && sug < 50) sug = Math.min(50, Math.floor(free));
+    sug = Math.min(sug, left);
+    const paidM = Math.round(debtPays(d).filter(x => inM(x.date)).reduce((a, x) => a + (x.amount || 0), 0) * 100) / 100;
+    return { ym, income, spent, free, pct, left, sug, paidM, months: sug > 0 ? Math.ceil(left / sug) : 0 };
+  }
+  function renderDebts(){
+    const L = T(), box = $('homeDebt');
+    const credit = wallets.filter(w => w.credit && walletBal(w) < 0 && !/atome|paylater|pay later|credit|card|kad|spay|grab/i.test(w.name));
+    if(!debts.length && !credit.length){ box.style.display = 'none'; return; }
+    box.style.display = '';
+    const payFrom = wallets.filter(w => !w.credit);
+    const sel = payFrom.length ? `<select class="debt-wallet">${payFrom.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('')}<option value="">${esc(L.inc_none)}</option></select>` : '';
+    box.innerHTML = `<h3>${esc(L.debt_h)}</h3>` + debts.map(d => {
+      const a = debtAnalysis(d), paid = debtPaid(d), pays = debtPays(d);
+      const doneAll = a.left <= 0;
+      return `<div class="debt-one" data-debt="${esc(d.id)}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><b style="font-size:14.5px;">${esc(d.name)}</b>
+          <span class="epf-big" style="font-size:18px;color:${doneAll ? 'var(--green)' : 'var(--loss)'}">${doneAll ? '✅ ' + esc(L.debt_clear) : esc(fmt(a.left))}</span></div>
+        <div class="epf-bar"><i style="width:${d.total > 0 ? Math.min(100, paid / d.total * 100).toFixed(1) : 0}%"></i></div>
+        <div style="font-size:11.5px;color:var(--ink-soft);">${esc(L.debt_prog.replace('{t}', fmt(d.total)).replace('{p}', fmt(paid)))}</div>
+        ${doneAll ? '' : `
+        ${a.paidM > 0 ? `<div style="font-size:13px;margin-top:8px;background:#EDF2ED;border-radius:8px;padding:6px 9px;">${esc(L.debt_paidM.replace('{x}', fmt(a.paidM)))}</div>` : ''}
+        <div class="debt-opts">
+          ${a.sug > 0 && a.paidM >= a.sug ? `<label class="debt-opt" style="opacity:.75;"><input type="checkbox" checked disabled><span>${esc(L.debt_opt1)}<b>${esc(fmt(a.sug))}</b><small>${esc(L.debt_sugDone)}</small></span></label>`
+            : `<label class="debt-opt"><input type="checkbox" data-dpay="sug" ${a.sug > 0 ? '' : 'disabled'}><span>${esc(L.debt_opt1)}<b>${a.sug > 0 ? esc(fmt(a.sug - a.paidM)) : '—'}</b><small>${esc(a.paidM > 0 ? L.debt_opt1Rest.replace('{s}', fmt(a.sug)) : L.debt_opt1Sub)}</small></span></label>`}
+          <label class="debt-opt"><input type="checkbox" data-dpay="own"><span>${esc(L.debt_opt2)}<input type="number" inputmode="decimal" step="0.01" class="debt-own" placeholder="${esc(L.debt_ownPh)}" value="${esc(DEBT.custom[d.id] || '')}"><small>${esc(L.debt_opt2Sub)}</small></span></label>
+          ${sel ? `<div style="font-size:12px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;margin-top:4px;">${esc(L.debt_from)} ${sel}</div>` : ''}
+        </div>
+        <details><summary>${esc(L.debt_why)}</summary><ul>
+          <li>${esc(L.debt_a1.replace('{i}', fmt(a.income)).replace('{s}', fmt(a.spent)).replace('{f}', fmt(a.free)))}</li>
+          <li>${esc(a.free > 0 ? L.debt_a2.replace('{p}', a.pct).replace('{x}', fmt(a.sug)) : L.debt_a2none)}</li>
+          ${a.sug > 0 ? `<li>${esc(L.debt_a3.replace('{x}', fmt(a.sug)).replace('{n}', a.months))}</li>` : ''}
+          <li>${esc(L.debt_a4)}</li></ul>
+          <div class="btn-row"><button class="ghost" data-dpct>⚙️ ${esc(L.debt_pctBtn.replace('{p}', a.pct))}</button><button class="ghost" data-dedit>${esc(L.debt_edit)}</button></div></details>`}
+        <details><summary>${esc(L.debt_log.replace('{n}', pays.length))}</summary>
+          ${pays.length ? pays.map(x => `<div class="rc-item"><div class="t">${esc(x.date)}<small>${esc((wallets.find(w => w.id === x.wallet) || {}).name || L.inc_none)}${x.note && x.note !== d.name ? ' · ' + esc(x.note) : ''}</small></div><div class="a"><span class="out">− ${esc(fmt(x.amount))}</span> <button type="button" data-ddel="${esc(x.id)}" style="border:none;background:none;color:var(--ink-mute);cursor:pointer;">✕</button></div></div>`).join('') : `<p class="hint" style="margin:4px 0;">${esc(L.debt_noLog)}</p>`}
+        </details></div>`;
+    }).join('') +
+    credit.filter(w => !debts.some(d => d.fromWallet === w.id)).map(w => `<div class="hint" style="margin-top:10px;">${esc(L.debt_move.replace('{n}', w.name).replace('{x}', fmt(-walletBal(w))))}<br><button class="ghost" data-dfrom="${esc(w.id)}" style="margin-top:6px;min-height:34px;font-size:12.5px;">${esc(L.debt_moveBtn.replace('{n}', w.name))}</button></div>`).join('') +
+    `<div class="btn-row"><button class="ghost" id="debtAdd">${esc(L.debt_add)}</button></div>`;
+  }
+  function debtRecord(d, amt, wallet){
+    personalEntries.push({ id:uid(), createdAt:Date.now(), date:todayStr(), type:'debt', amount:amt, note:d.name, wallet, debtId:d.id });
+    savePersonal(); DEBT.custom[d.id] = '';
+    renderDebts(); if(typeof renderEpf === 'function') renderEpf();
+    toast(T().debt_done.replace('{x}', fmt(amt)).replace('{l}', fmt(debtLeft(d))));
+  }
+  $('homeDebt').addEventListener('input', ev => {
+    const own = ev.target.closest('.debt-own'); if(own){ DEBT.custom[own.closest('[data-debt]').dataset.debt] = own.value; }
+  });
+  $('homeDebt').addEventListener('click', ev => {
+    const L = T();
+    if(ev.target.closest('#debtAdd')){
+      const name = prompt(L.debt_nameAsk); if(!name || !name.trim()) return;
+      const t = num(prompt(L.debt_totalAsk.replace('{n}', name.trim())) || ''); if(!(t > 0)) return;
+      debts.push({ id:uid(), name:name.trim(), total:Math.round(t * 100) / 100, startAt:Date.now(), pct:30 }); saveDebts(); renderDebts(); renderWallet && currentView === 'wallet' && renderWallet(); return;
+    }
+    const fw = ev.target.closest('[data-dfrom]');
+    if(fw){
+      const w = wallets.find(x => x.id === fw.dataset.dfrom); if(!w) return;
+      const owed = Math.round(-walletBal(w) * 100) / 100;
+      if(!confirm(L.debt_moveAsk.replace(/\{n\}/g, w.name).replace('{x}', fmt(owed)))) return;
+      debts.push({ id:uid(), name:w.name, total:owed, startAt:Date.now(), pct:30, fromWallet:w.id });
+      wallets = wallets.filter(x => x.id !== w.id); saveWallets(); saveDebts(); renderDebts(); toast(L.debt_moved.replace('{n}', w.name)); return;
+    }
+    const one = ev.target.closest('[data-debt]'); if(!one) return;
+    const d = debts.find(x => x.id === one.dataset.debt); if(!d) return;
+    const del = ev.target.closest('[data-ddel]');
+    if(del){ if(!confirm(L.debt_delAsk)) return; personalEntries = personalEntries.filter(x => x.id !== del.dataset.ddel); savePersonal(); renderDebts(); return; }
+    if(ev.target.closest('[data-dpct]')){
+      const v = num(prompt(L.debt_pctAsk, String(d.pct || 30)) || ''); if(!(v > 0 && v <= 100)) return;
+      d.pct = Math.round(v); saveDebts(); renderDebts(); return;
+    }
+    if(ev.target.closest('[data-dedit]')){
+      const v = prompt(L.debt_editAsk.replace('{n}', d.name), String(d.total)); if(v == null) return;
+      if(String(v).trim() === '0' || String(v).trim() === ''){ if(confirm(L.debt_rmAsk.replace('{n}', d.name))){ debts = debts.filter(x => x !== d); saveDebts(); renderDebts(); } return; }
+      const t = num(v); if(!(t > 0)) return; d.total = Math.round(t * 100) / 100; saveDebts(); renderDebts(); return;
+    }
+    const cb = ev.target.closest('[data-dpay]');
+    if(cb){
+      if(!cb.checked) return;
+      const a = debtAnalysis(d);
+      const amt = cb.dataset.dpay === 'sug' ? Math.round((a.sug - a.paidM) * 100) / 100 : Math.round(num(one.querySelector('.debt-own').value) * 100) / 100;
+      if(!(amt > 0)){ cb.checked = false; toast(L.debt_ownNeed); one.querySelector('.debt-own').focus(); return; }
+      const ws = one.querySelector('.debt-wallet'), wallet = ws ? ws.value : '';
+      if(!confirm(L.debt_confirm.replace('{x}', fmt(amt)).replace('{n}', d.name).replace('{w}', (wallets.find(w => w.id === wallet) || {}).name || L.inc_none))){ cb.checked = false; return; }
+      debtRecord(d, Math.min(amt, a.left), wallet);
+    }
+  });
   function refreshHome(){
-    renderReminders(); renderEpf();
+    renderReminders(); renderEpf(); renderDebts();
     const now = new Date();
     const mStart = toStr(new Date(now.getFullYear(), now.getMonth(), 1));
     const mEnd = toStr(new Date(now.getFullYear(), now.getMonth()+1, 0));
