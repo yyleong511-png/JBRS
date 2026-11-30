@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jl-backstage-v45';
+const CACHE_NAME = 'jl-backstage-v46';
 const ASSETS = [
   './',
   './index.html',
