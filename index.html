@@ -893,6 +893,8 @@
   .x-tags button span{display:block;font-size:18px;}
   .x-tags button em{font-style:normal;}
   .x-tags button.on{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff;}
+  .x-tags button.add{border-style:dashed;color:var(--rose-deep);background:none;}
+  .x-tags button em{overflow-wrap:anywhere;}
   .x-roi{font-size:12px;margin-top:6px;font-family:'IBM Plex Mono',monospace;}
   .x-roi .pos{color:var(--green);font-weight:600;} .x-roi .neg{color:var(--loss);font-weight:600;}
   .rec-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);}
@@ -1339,6 +1341,13 @@
     </div>
 
     <div class="panel">
+      <h2 data-t="h_proj">自定义项目分析</h2>
+      <p class="hint" data-t="projHint">在「投资 / 支出」加的自定义类别（例如模特、演员），会自动找出对应的收入，算出花了多少、赚了多少</p>
+      <div class="pt-cats" id="projChips" style="margin-bottom:10px;"></div>
+      <div id="projBox"></div>
+    </div>
+
+    <div class="panel">
       <h2 data-t="h_insights">智能分析建议</h2>
       <div id="insightsBox"></div>
     </div>
@@ -1677,16 +1686,7 @@
       <p class="hint" data-t="xHint">记下为了工作花的钱，例如拍作品集、化妆品和器材、宣传、上课。选了「回本来源」，就会自动算这笔钱帮你赚回多少。</p>
       <div class="field">
         <label data-t="x_l_tag">类别</label>
-        <div class="x-tags" id="xTags">
-          <button type="button" data-xtag="grab"><span>🚗</span><em data-t="xt_grab">Grab 车费</em></button>
-          <button type="button" data-xtag="equipment"><span>💄</span><em data-t="xt_equipment">化妆品 / 器材</em></button>
-          <button type="button" data-xtag="wardrobe"><span>👗</span><em data-t="xt_wardrobe">服装 / 配饰</em></button>
-          <button type="button" data-xtag="food"><span>🍱</span><em data-t="xt_food">餐饮</em></button>
-          <button type="button" data-xtag="marketing"><span>📣</span><em data-t="xt_marketing">宣传</em></button>
-          <button type="button" data-xtag="course"><span>🎓</span><em data-t="xt_course">课程</em></button>
-          <button type="button" data-xtag="bills"><span>📱</span><em data-t="xt_bills">账单 / 订阅</em></button>
-          <button type="button" data-xtag="fun"><span>🎉</span><em data-t="xt_fun">娱乐 / 社交</em></button>
-        </div>
+        <div class="x-tags" id="xTags"></div>
       </div>
       <div class="x-grab" id="xGrab">
         <div class="field">
@@ -2331,6 +2331,17 @@
       xNew:'新增投资 / 支出', xEdit:'编辑投资 / 支出',
       x_l_tag:'类别', xt_portfolio:'作品集', xt_equipment:'化妆品 / 器材', xt_marketing:'宣传', xt_course:'课程', xt_other:'其他',
       xt_grab:'Grab 车费', xt_wardrobe:'服装 / 配饰', xt_food:'餐饮', xt_bills:'账单 / 订阅', xt_fun:'娱乐 / 社交',
+      xt_add:'自定义', xt_addAsk:'自定义类别的名字（例如：模特、演员）', xt_editAsk:'改名「{c}」？清空名字就删除这个类别（已记的花费会改成「其他」）',
+      xt_delOk:'已删除类别「{c}」', xt_exists:'已经有这个类别了',
+      h_proj:'自定义项目分析', projHint:'在「投资 / 支出」加的自定义类别（例如模特、演员），会自动找出对应的收入，算出花了多少、赚了多少',
+      proj_all:'全部', proj_empty:'还没有自定义类别。去「投资 / 支出」，在类别那里点「＋ 自定义」，加一个项目（例如模特、演员），这里就会自动分析。',
+      proj_in:'收入', proj_out:'花费', proj_net:'净赚', proj_jobs:'{n} 笔收入 · {m} 笔花费',
+      proj_t_best:'「{c}」净赚最多：收入 {i}，花费 {o}，净赚 {n}。',
+      proj_t_roi:'「{c}」每花 RM 1 带来 {r} 的收入。',
+      proj_t_loss:'「{c}」目前花的比赚的多，还差 {d}。',
+      proj_t_noinc:'「{c}」花了 {o}，但还没找到对应的收入。记收入时在服务类别、Part Time 分类或备注写上「{c}」，就会自动算进来。',
+      proj_t_share:'「{c}」占全部收入的 {p}%。',
+      proj_how:'收入怎么找：发票 / 收据的服务类别、外接 Part Time 的分类或备注里有「{c}」（或意思相同，例如模特 = Modeling）。',
       xg_l_purpose:'这趟车是为了', xg_tfpmua:'互惠化妆', xg_tfpshoot:'互惠拍摄', xg_paid:'付费工作', xg_wes:'Wes 上班', xg_personal:'私人',
       xg_l_role:'我的角色', xg_role_mua:'我是化妆师', xg_role_model:'我是被化妆的模特', xg_l_trip:'行程', xg_one:'单程', xg_round:'来回',
       xg_l_go:'去程', xg_l_back:'回程', x_l_wallet:'用哪个钱包付', x_wallet_sub:'选了就会从那个钱包的余额扣掉', x_wallet_none:'不记钱包',
@@ -2666,6 +2677,17 @@
       xNew:'New Investment / Expense', xEdit:'Edit Investment / Expense',
       x_l_tag:'Type', xt_portfolio:'Portfolio', xt_equipment:'Makeup / kit', xt_marketing:'Marketing', xt_course:'Course', xt_other:'Other',
       xt_grab:'Grab fare', xt_wardrobe:'Clothes / accessories', xt_food:'Food', xt_bills:'Bills / subscriptions', xt_fun:'Fun / social',
+      xt_add:'Custom', xt_addAsk:'Name of the custom type (e.g. Model, Actor)', xt_editAsk:'Rename "{c}"? Clear the name to delete this type (its spending moves to "Other")',
+      xt_delOk:'Deleted type "{c}"', xt_exists:'That type already exists',
+      h_proj:'Custom Project Analysis', projHint:'Custom types you add under Investments / Expenses (e.g. Model, Actor) are matched to their income automatically: what you spent and what you earned',
+      proj_all:'All', proj_empty:'No custom types yet. Go to Investments / Expenses, tap "+ Custom" under Type and add a project (e.g. Model, Actor) to see it analysed here.',
+      proj_in:'Income', proj_out:'Spent', proj_net:'Net', proj_jobs:'{n} income · {m} spending',
+      proj_t_best:'"{c}" earns the most: {i} in, {o} spent, {n} net.',
+      proj_t_roi:'"{c}" brings in {r} for every RM 1 spent.',
+      proj_t_loss:'"{c}" has cost more than it has earned so far, {d} to go.',
+      proj_t_noinc:'"{c}" has {o} spent but no matching income yet. Put "{c}" in the service, the part-time category or the note when you log income and it will be counted.',
+      proj_t_share:'"{c}" is {p}% of all income.',
+      proj_how:'Income is matched when the invoice / receipt service, the part-time category or the note contains "{c}" (or means the same, e.g. Model = Modeling).',
       xg_l_purpose:'This ride was for', xg_tfpmua:'TFP makeup', xg_tfpshoot:'TFP shoot', xg_paid:'Paid job', xg_wes:'Wes shift', xg_personal:'Personal',
       xg_l_role:'My role', xg_role_mua:'I was the makeup artist', xg_role_model:'I was the model', xg_l_trip:'Trip', xg_one:'One way', xg_round:'Return',
       xg_l_go:'Going', xg_l_back:'Coming back', x_l_wallet:'Paid from', x_wallet_sub:'Picking a wallet takes it off that balance', x_wallet_none:'No wallet',
@@ -2832,7 +2854,7 @@
   function saveBackup(){
     try{
       const arr = readJSON(BAK_KEY, []);
-      arr.unshift({at: Date.now(), docs, biz, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts});
+      arr.unshift({at: Date.now(), docs, biz, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, xTags: xCustomTags, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts});
       localStorage.setItem(BAK_KEY, JSON.stringify(arr.slice(0, 5)));
     }catch(e){}
   }
@@ -4084,6 +4106,7 @@
     renderAllSources(s, e);
     renderKpis(s, e);
     renderPtAnalysis(s, e);
+    renderProjects(s, e);
   }
   function renderInsights(earned, rows, income, due){
     const box = $('insightsBox');
@@ -4141,6 +4164,76 @@
       : `${due.length} invoice(s) still unpaid, ${fmt(total)} in total${overdue.length ? `, ${overdue.length} past the due date.` : '.'}`;
     return `<div class="insight-item"><span class="insight-emoji">${overdue.length?'⏰':'📬'}</span><span>${esc(txt)}</span></div>`;
   }
+
+  // ============================================================
+  // Custom project analysis — each custom expense type (e.g. 模特, 演员)
+  // is matched to the income that belongs to it, then spend vs income
+  // ============================================================
+  const PJ = { sel:'' };
+  // words that mean the same kind of work, so 模特 also finds "Modeling Job" etc.
+  const PROJ_ALIASES = [
+    /模特|麻豆|model/i, /演员|演戏|拍戏|短剧|戏剧|\bact(or|ress|ing)\b|drama|pelakon/i, /化妆|妆|makeup|make up|mua|bridal|新娘/i,
+    /摄影|拍摄|拍照|photo|shoot/i, /主持|司仪|mc\b|emcee|host/i, /网红|kol|influencer|ugc|合作|collab/i, /走秀|runway|catwalk/i,
+    /造型|styl/i, /配音|voice/i, /礼仪|接待|usher/i, /广告|tvc|commercial/i
+  ];
+  function projMatcher(label){
+    const low = label.toLowerCase();
+    const alias = PROJ_ALIASES.filter(re => re.test(label));
+    const text = v => { const t = String(v || '').toLowerCase(); return !!t && (t.includes(low) || alias.some(re => re.test(t))); };
+    // part-time categories that mean this project
+    const ptKeys = new Set(ptCustomCats.filter(c => text(c.label)).map(c => c.k));
+    const g = ptCategory(label); if(g.known) ptKeys.add(g.key);
+    PT_CATS.forEach(c => { if(text(c.zh) || text(c.en)) ptKeys.add(c.k); });
+    return {
+      doc: d => text(d.service) || text(d.note) || text(d.notes),
+      pt: e => ptKeys.has(ptCatOf(e).key) || text(e.note)
+    };
+  }
+  function projStats(c, s, e){
+    const inW = ds => !(s||e) || inRange(ds, s, e), m = projMatcher(c.label);
+    const ds = docs.filter(d => isIncome(d) && inW(docPayDate(d)) && m.doc(d));
+    const ps = ptEntries.filter(x => x.paid && inW(ptPayDate(x)) && m.pt(x));
+    const xs = invEntries.filter(x => x.tag === c.k && inW(x.date));
+    const income = ds.reduce((a,d) => a+(d.total||0), 0) + ps.reduce((a,x) => a+(x.amount||0), 0);
+    const spent = xs.reduce((a,x) => a+(x.amount||0), 0) + ds.filter(d => !invEntries.some(x => x.id === d.costExp && x.tag === c.k)).reduce((a,d) => a+(d.cost||0), 0);
+    return { c, income, spent, net: income - spent, nIn: ds.length + ps.length, nOut: xs.length };
+  }
+  function renderProjects(s, e){
+    if(!$('projBox')) return;
+    if(!xCustomTags.length){ $('projChips').innerHTML = ''; $('projBox').innerHTML = `<div class="empty-hint">${esc(T().proj_empty)}</div>`; return; }
+    if(PJ.sel && !xCustom(PJ.sel)) PJ.sel = '';
+    $('projChips').innerHTML = [{k:'', label:T().proj_all}].concat(xCustomTags)
+      .map(c => `<button type="button" class="${PJ.sel === c.k ? 'on' : ''}" data-proj="${esc(c.k)}">${esc(c.label)}</button>`).join('');
+    const all = xCustomTags.map(c => projStats(c, s, e)).sort((a,b) => b.income - a.income);
+    const rows = PJ.sel ? all.filter(r => r.c.k === PJ.sel) : all;
+    const max = Math.max(1, ...rows.map(r => Math.max(r.income, r.spent)));
+    const totalInc = sourceTotals(ds => !(s||e) || inRange(ds, s, e)).recv;
+    const tips = [];
+    const withInc = rows.filter(r => r.income > 0);
+    if(!PJ.sel && withInc.length > 1){ const b = withInc.slice().sort((a,b) => b.net - a.net)[0];
+      tips.push(['🏆', T().proj_t_best.split('{c}').join(b.c.label).replace('{i}', fmt(b.income)).replace('{o}', fmt(b.spent)).replace('{n}', fmt(b.net))]); }
+    rows.forEach(r => {
+      if(r.income > 0 && totalInc > 0) tips.push(['📊', T().proj_t_share.split('{c}').join(r.c.label).replace('{p}', Math.round(r.income / totalInc * 100))]);
+      if(r.income > 0 && r.spent > 0) tips.push(['💡', T().proj_t_roi.split('{c}').join(r.c.label).replace('{r}', fmt(r.income / r.spent))]);
+      if(r.spent > 0 && r.income === 0) tips.push(['🔎', T().proj_t_noinc.split('{c}').join(r.c.label).replace('{o}', fmt(r.spent))]);
+      else if(r.net < 0) tips.push(['⚠️', T().proj_t_loss.split('{c}').join(r.c.label).replace('{d}', fmt(-r.net))]);
+    });
+    $('projBox').innerHTML = rows.map(r => `<div class="cat-row">
+        <div class="cat-row-top"><div class="cat-name">🏷️ ${esc(r.c.label)}</div>
+          <div class="cat-figures">${esc(T().proj_net)} <b class="${r.net >= 0 ? 'pos' : 'neg'}">${fmt(r.net)}</b></div></div>
+        <div class="cat-sub">${esc(T().proj_in)} ${fmt(r.income)}</div>
+        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${r.income / max * 100}%"></div></div>
+        <div class="cat-sub">${esc(T().proj_out)} ${fmt(r.spent)}</div>
+        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${r.spent / max * 100}%;background:var(--loss);"></div></div>
+        <div class="cat-sub">${esc(T().proj_jobs.replace('{n}', r.nIn).replace('{m}', r.nOut))}</div>
+      </div>`).join('')
+      + (tips.length ? `<div style="margin-top:10px;">${tips.map(([e,t]) => `<div class="insight-item"><span class="insight-emoji">${e}</span><span>${esc(t)}</span></div>`).join('')}</div>` : '')
+      + (PJ.sel ? `<p class="hint" style="margin-top:8px;">${esc(T().proj_how.split('{c}').join(xCustom(PJ.sel).label))}</p>` : '');
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-proj]'); if(!b || !b.closest('#projChips')) return;
+    PJ.sel = b.dataset.proj; renderIncome();
+  });
   ['iStart','iEnd'].forEach(id => $(id).addEventListener('input', renderIncome));
   $('iClear').addEventListener('click', () => {
     $('iStart').value=''; $('iEnd').value='';
@@ -4338,7 +4431,7 @@
   }
   $('btnExport').addEventListener('click', () => {
     download(`jl-backstage-backup-${todayStr()}.json`,
-      JSON.stringify({app:'jl-backstage', version:7, exportedAt:new Date().toISOString(), biz, docs, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts}, null, 2),
+      JSON.stringify({app:'jl-backstage', version:7, exportedAt:new Date().toISOString(), biz, docs, professions, wes: wesEntries, wesPaid: wesPaidMonths, wesPaidDates, wesPaidWallets, wesActual, parttime: ptEntries, ptCats: ptCustomCats, xTags: xCustomTags, rates, invest: invEntries, fin, wallets, walletTx, walletResets, personal: personalEntries, debts}, null, 2),
       'application/json');
     toast(T().exported);
   });
@@ -4372,6 +4465,7 @@
         if(Array.isArray(data.personal)){ personalEntries = data.personal; savePersonal(); }
         if(Array.isArray(data.debts)){ debts = data.debts; saveDebts(); }
         if(Array.isArray(data.ptCats)){ ptCustomCats = data.ptCats; savePtCats(); }
+        if(Array.isArray(data.xTags)){ xCustomTags = data.xTags; saveXTags(); xRenderTags(); }
         if(Array.isArray(data.parttime)){ ptEntries = data.parttime; savePt(); }
         if(data.rates && typeof data.rates === 'object'){ rates = Object.assign({}, RATE_DEFAULTS, data.rates); saveRates(); }
         if(Array.isArray(data.invest)){ invEntries = data.invest; saveInv(); }
@@ -5196,6 +5290,9 @@
   // categories the user added; gigs keep the category picked when saving (e.cat)
   let ptCustomCats = readJSON('jl.ptcats', null) || [];
   const savePtCats = () => { localStorage.setItem('jl.ptcats', JSON.stringify(ptCustomCats)); saveBackup(); };
+  // expense types the user added under Investments / Expenses, e.g. Model, Actor: [{k:'c:<id>', label}]
+  let xCustomTags = readJSON('jl.xtags', null) || [];
+  const saveXTags = () => { localStorage.setItem('jl.xtags', JSON.stringify(xCustomTags)); saveBackup(); };
   function ptCatLabel(k){
     const c = PT_CATS.find(x => x.k === k); if(c) return lang === 'zh' ? c.zh : c.en;
     const u = ptCustomCats.find(x => x.k === k); if(u) return u.label;
@@ -5858,7 +5955,36 @@
   const X = { editId:null, tag:'grab', src:'', wallet:'', gp:'tfpmua', gr:'mua', gt:'round' };
   const X_TAG_EMOJI = { grab:'🚗', equipment:'💄', wardrobe:'👗', food:'🍱', marketing:'📣', course:'🎓', bills:'📱', fun:'🎉', portfolio:'📸', other:'📦' };
   const X_TAGS = ['grab','equipment','wardrobe','food','marketing','course','bills','fun'];
-  const xTagLabel = t => (X_TAG_EMOJI[t] || '') + ' ' + (T()['xt_' + t] || t);
+  const xCustom = t => xCustomTags.find(c => c.k === t);
+  const xAllTags = () => X_TAGS.concat(xCustomTags.map(c => c.k));
+  const xTagName = t => { const c = xCustom(t); return c ? c.label : (T()['xt_' + t] || t); };
+  const xTagLabel = t => xCustom(t) ? '🏷️ ' + xCustom(t).label : (X_TAG_EMOJI[t] || '') + ' ' + (T()['xt_' + t] || t);
+  function xRenderTags(){
+    $('xTags').innerHTML = xAllTags().map(t => `<button type="button" class="${X.tag === t ? 'on' : ''}" data-xtag="${esc(t)}"><span>${xCustom(t) ? '🏷️' : (X_TAG_EMOJI[t] || '')}</span><em>${esc(xTagName(t))}</em></button>`).join('')
+      + `<button type="button" class="add" data-xtag="__add"><span>＋</span><em>${esc(T().xt_add)}</em></button>`;
+  }
+  $('xTags').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-xtag]'); if(!b) return;
+    const t = b.dataset.xtag;
+    if(t === '__add'){
+      const name = (prompt(T().xt_addAsk) || '').trim().replace(/\s+/g, ' ').slice(0, 20); if(!name) return;
+      const low = name.toLowerCase();
+      const hit = xCustomTags.find(c => c.label.toLowerCase() === low) || X_TAGS.find(k => (T()['xt_' + k] || '').toLowerCase() === low);
+      if(hit){ xSetTag(hit.k || hit); toast(T().xt_exists); return; }
+      const k = 'c:' + uid(); xCustomTags.push({ k, label:name }); saveXTags(); xSetTag(k); return;
+    }
+    const c = xCustom(t);
+    if(c && X.tag === t){
+      // tap a selected custom type again to rename it; an empty name deletes it
+      const v = prompt(T().xt_editAsk.split('{c}').join(c.label), c.label); if(v === null) return;
+      const name = v.trim().replace(/\s+/g, ' ').slice(0, 20);
+      if(name){ c.label = name; saveXTags(); xRenderTags(); renderInv(); renderSpend(); return; }
+      invEntries.forEach(x => { if(x.tag === t) x.tag = 'other'; }); saveInv();
+      xCustomTags = xCustomTags.filter(x => x.k !== t); saveXTags(); xSetTag('grab'); renderInv(); renderSpend();
+      toast(T().xt_delOk.split('{c}').join(c.label)); return;
+    }
+    xSetTag(t);
+  });
   // Grab: purpose / role / trip → a readable line for the list
   function grabLine(g){
     if(!g) return '';
@@ -5911,7 +6037,7 @@
     return { ret, roi: x.amount > 0 ? (ret - x.amount) / x.amount * 100 : 0, back: ret >= x.amount };
   }
   const pct = n => (n >= 0 ? '+' : '') + Math.round(n) + '%';
-  function xSetTag(t){ X.tag = t; document.querySelectorAll('#xTags button').forEach(b => b.classList.toggle('on', b.dataset.xtag === t)); xGrabSync(); }
+  function xSetTag(t){ X.tag = t; xRenderTags(); xGrabSync(); }
   function xReset(){
     X.editId = null; X.src = ''; X.wallet = null; X.gp = 'tfpmua'; X.gr = 'mua'; X.gt = 'round';
     $('xgGo').value = ''; $('xgBack').value = '';
@@ -5920,7 +6046,6 @@
     setPicker('pkXSrc', xSrcLabel(''), true);
     $('xFormTitle').textContent = T().xNew; $('xSave').textContent = T().xSave; $('xCancel').style.display = 'none';
   }
-  document.querySelectorAll('#xTags button').forEach(b => b.addEventListener('click', () => xSetTag(b.dataset.xtag)));
   $('pkXSrc').addEventListener('click', () => {
     const opts = [{value:'', label:T().xSrcNone}, {value:'__all', label:T().xSrcAll}]
       .concat(professions.map(p => ({value:p, label:p})))
@@ -5972,7 +6097,7 @@
       const x = invEntries.find(i => i.id === ed.dataset.xedit); if(!x) return;
       X.editId = x.id; X.src = x.src || ''; X.wallet = x.wallet || '';
       if(x.grab){ X.gp = x.grab.purpose || 'personal'; X.gr = x.grab.role || 'mua'; X.gt = x.grab.trip || 'one'; $('xgGo').value = x.grab.go || ''; $('xgBack').value = x.grab.back || ''; }
-      xSetTag(x.tag || 'other'); xRenderWallets();
+      xSetTag(x.tag && (X_TAGS.includes(x.tag) || xCustom(x.tag)) ? x.tag : (x.tag || 'other')); xRenderWallets();
       $('xDate').value = x.date; $('xAmt').value = x.amount; $('xNote').value = x.note || '';
       setPicker('pkXSrc', xSrcLabel(X.src), !X.src);
       $('xFormTitle').textContent = T().xEdit; $('xSave').textContent = T().xUpdate; $('xCancel').style.display = '';
@@ -6295,7 +6420,7 @@
   const rcCatOptions = b => {
     const opts = [];
     if(b.a > 0){ opts.push('in', 'per:rentin'); }
-    else { X_TAGS.forEach(t => opts.push('inv:' + t)); PER_TYPES.filter(t => t.dir === 'out').forEach(t => opts.push('per:' + t.k)); }
+    else { xAllTags().forEach(t => opts.push('inv:' + t)); PER_TYPES.filter(t => t.dir === 'out').forEach(t => opts.push('per:' + t.k)); }
     wallets.filter(w => w.id !== RC.wallet).forEach(w => opts.push('mv:' + w.id));
     opts.push('ok');
     return opts;
@@ -6510,7 +6635,7 @@
       const at = w && w.setAt && b.date < toStr(new Date(w.setAt)) ? w.setAt - 1 : Date.now();
       if(b.a > 0){ walletTx.push({ id:uid(), at, type:'in', wallet:RC.wallet, to:'', amount:b.a, note:b.desc, date:b.date }); saveWallets(); toast(T().rc_added); refresh(); return; }
       const guess = /grab|toll|tol|parking|touch\s*n\s*go|plus|lrt|mrt/i.test(b.desc) ? 'grab' : /food|restoran|cafe|coffee|kfc|mcd|starbucks/i.test(b.desc) ? 'food' : '';
-      askSheet(T().rc_pickCat.replace('{a}', fmt(-b.a)), X_TAGS.map(t => ({ value:t, label:xTagLabel(t), sub: t === guess ? T().rc_guess : '' })), tag => {
+      askSheet(T().rc_pickCat.replace('{a}', fmt(-b.a)), xAllTags().map(t => ({ value:t, label:xTagLabel(t), sub: t === guess ? T().rc_guess : '' })), tag => {
         invEntries.push({ id:uid(), createdAt:at, date:b.date, amount:-b.a, note:b.desc, tag, src:'', wallet:RC.wallet }); saveInv(); rcLearn(b.desc, 'inv:' + tag);
         toast(T().rc_added); refresh();
       });
@@ -6625,7 +6750,7 @@
         if(kind === 'wtx'){ walletTx = walletTx.filter(x => x.id !== id); saveWallets(); }
       };
       const done = () => { remove(); toast(T().mv_done.replace('{d}', T()['mv_to_' + dest])); refreshAfterMove(); };
-      if(dest === 'inv') askSheet(T().mv_pickCat, X_TAGS.map(t => ({ value:t, label:xTagLabel(t) })), tag => {
+      if(dest === 'inv') askSheet(T().mv_pickCat, xAllTags().map(t => ({ value:t, label:xTagLabel(t) })), tag => {
         invEntries.push({ id:uid(), createdAt:base.at, date:base.date, amount:base.amount, note:base.note, tag, src:'', wallet:base.wallet }); saveInv(); done(); });
       if(dest === 'per_out' || dest === 'per_in') {
         const types = PER_TYPES.filter(t => t.dir === (dest === 'per_in' ? 'in' : 'out'));
@@ -6687,7 +6812,7 @@
     $('wlFromLab').textContent = WL.type === 'move' ? T().wl_l_from : T().wl_l_wallet;
     $('wlToRow').style.display = WL.type === 'move' ? '' : 'none';
     $('wlCatRow').style.display = WL.type === 'out' ? '' : 'none';
-    $('wlCat').innerHTML = X_TAGS.map(t => `<button type="button" class="${WL.cat === t ? 'on' : ''}" data-wlc="${t}">${esc(xTagLabel(t))}</button>`).join('');
+    $('wlCat').innerHTML = xAllTags().map(t => `<button type="button" class="${WL.cat === t ? 'on' : ''}" data-wlc="${esc(t)}">${esc(xTagLabel(t))}</button>`).join('');
     if(!$('wlDate').value) $('wlDate').value = todayStr();
     // history since the balances were set
     const rows = walletRows(id => (wallets.find(w => w.id === id) || {}).setAt || 0, () => Infinity);
@@ -6720,7 +6845,7 @@
     const inW = (id, at) => (at || 0) > since(id) && (at || 0) <= until(id);
     const rows = [];
     invEntries.filter(x => x.wallet && inW(x.wallet, x.createdAt)).forEach(x => rows.push({ at:x.createdAt, kind:'out', id:'x:' + x.id, mv: x.docId ? '' : 'inv:' + x.id,
-      t:[grabLine(x.grab), x.note].filter(Boolean).join(' — ') || T()['xt_' + x.tag], sub:`${name(x.wallet)} · ${x.date} · ${xTagLabel(x.tag)}`, a:x.amount }));
+      t:[grabLine(x.grab), x.note].filter(Boolean).join(' — ') || xTagName(x.tag), sub:`${name(x.wallet)} · ${x.date} · ${xTagLabel(x.tag)}`, a:x.amount }));
     personalEntries.filter(x => x.wallet && inW(x.wallet, x.createdAt)).forEach(x => rows.push({ at:x.createdAt, kind: perType(x.type).dir === 'in' ? 'in' : 'out', id:'per:' + x.id,
       t:x.note || perLabel(x.type), sub:`${name(x.wallet)} · ${x.date} · ${perLabel(x.type)}`, a:x.amount, mv:'per:' + x.id }));
     walletIncomes().filter(i => inW(i.w, i.at)).forEach(i => rows.push({ at:i.at, kind:'in', id:i.id, t:i.t, sub:`${name(i.w)} · ${i.date}`, a:i.a }));
@@ -6843,7 +6968,7 @@
     const wants = WANTS.reduce((a,t) => a + (cur.by[t] || 0), 0);
     if(recv > 0 && wants / recv > 0.15) tips.push(['✂️', T().sa_t_wants.replace('{s}', fmt(wants)).replace('{p}', Math.round(wants / recv * 100))]);
     // 6. worth it: work spend with payback, courses / kit
-    const work = WORK.filter(t => t !== 'grab').reduce((a,t) => a + (cur.by[t] || 0), 0);
+    const work = WORK.filter(t => t !== 'grab').concat(xCustomTags.map(c => c.k)).reduce((a,t) => a + (cur.by[t] || 0), 0);
     const back = cur.list.filter(x => x.src && invReturn(x) && invReturn(x).back);
     if(back.length) tips.push(['✅', T().sa_t_back.replace('{n}', back.length)]);
     else if(work > 0) tips.push(['💡', T().sa_t_work.replace('{s}', fmt(work))]);
@@ -6874,7 +6999,7 @@
   $('saCopy').addEventListener('click', () => {
     const r = spendReport(SA.month);
     const lines = [`${monthTitle(SA.month)} — ${T().sa_copy_head}`, `${T().sa_in}: ${fmt(r.recv)}`, `${T().sa_out}: ${fmt(r.total)}`, ''];
-    r.cur.list.slice().sort((a,b) => (a.date||'').localeCompare(b.date||'')).forEach(x => lines.push(`${x.date} · ${T()['xt_' + x.tag] || x.tag} · ${fmt(x.amount)} · ${[grabLine(x.grab), x.note].filter(Boolean).join(' — ')}`));
+    r.cur.list.slice().sort((a,b) => (a.date||'').localeCompare(b.date||'')).forEach(x => lines.push(`${x.date} · ${xTagName(x.tag)} · ${fmt(x.amount)} · ${[grabLine(x.grab), x.note].filter(Boolean).join(' — ')}`));
     lines.push('', T().sa_copy_ask);
     copyText(lines.join('\n'));
   });
@@ -7418,7 +7543,7 @@
     ptUpdateDetect(); renderPt();
     renderQuote(); if(currentView === 'settings'){ renderRateFields(); renderFin(); }
     $('xFormTitle').textContent = X.editId ? T().xEdit : T().xNew; $('xSave').textContent = X.editId ? T().xUpdate : T().xSave;
-    setPicker('pkXSrc', xSrcLabel(X.src), !X.src); renderInv();
+    setPicker('pkXSrc', xSrcLabel(X.src), !X.src); xRenderTags(); renderInv();
     refreshHome();
   }
   $('langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
