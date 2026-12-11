@@ -2331,7 +2331,7 @@
       cardExpTitle:'投资 / 支出', cardExpDesc:'作品集、器材、宣传、课程的花费，自动算回本进度和 ROI',
       xHint:'记下花的钱，例如 Grab 车费、化妆品和器材、服装、餐饮、宣传、上课。工作相关的选了「回本来源」，就会自动算这笔钱帮你赚回多少。',
       xNew:'新增投资 / 支出', xEdit:'编辑投资 / 支出',
-      x_l_tag:'类别', xt_portfolio:'作品集', xt_equipment:'化妆品 / 器材', xt_marketing:'宣传', xt_course:'课程', xt_other:'其他',
+      x_l_tag:'类别', xt_portfolio:'作品集', xt_equipment:'化妆品 / 器材', xt_marketing:'宣传', xt_course:'课程', xt_other:'其他', xt_adj:'余额差价',
       xt_grab:'Grab 车费', xt_wardrobe:'服装 / 配饰', xt_food:'餐饮', xt_bills:'账单 / 订阅', xt_fun:'娱乐 / 社交',
       xt_add:'自定义', xt_addAsk:'自定义类别的名字（例如：模特、演员）', xt_editAsk:'改名「{c}」？清空名字就删除这个类别（已记的花费会改成「其他」）',
       xt_delOk:'已删除类别「{c}」', xt_exists:'已经有这个类别了',
@@ -2677,7 +2677,7 @@
       cardExpTitle:'Investments / Expenses', cardExpDesc:'Portfolio, kit, marketing and courses — tracks payback and ROI for you',
       xHint:'Log what you spend: Grab fares, makeup and kit, clothes, food, marketing, courses. For work spending, pick a payback source to track what it earns back.',
       xNew:'New Investment / Expense', xEdit:'Edit Investment / Expense',
-      x_l_tag:'Type', xt_portfolio:'Portfolio', xt_equipment:'Makeup / kit', xt_marketing:'Marketing', xt_course:'Course', xt_other:'Other',
+      x_l_tag:'Type', xt_portfolio:'Portfolio', xt_equipment:'Makeup / kit', xt_marketing:'Marketing', xt_course:'Course', xt_other:'Other', xt_adj:'Balance gap',
       xt_grab:'Grab fare', xt_wardrobe:'Clothes / accessories', xt_food:'Food', xt_bills:'Bills / subscriptions', xt_fun:'Fun / social',
       xt_add:'Custom', xt_addAsk:'Name of the custom type (e.g. Model, Actor)', xt_editAsk:'Rename "{c}"? Clear the name to delete this type (its spending moves to "Other")',
       xt_delOk:'Deleted type "{c}"', xt_exists:'That type already exists',
@@ -5960,8 +5960,8 @@
   // Investments / expenses — payback + ROI
   // ============================================================
   const X = { editId:null, tag:'grab', src:'', wallet:'', gp:'tfpmua', gr:'mua', gt:'round' };
-  const X_TAG_EMOJI = { grab:'🚗', equipment:'💄', wardrobe:'👗', food:'🍱', marketing:'📣', course:'🎓', bills:'📱', fun:'🎉', portfolio:'📸', other:'📦' };
-  const X_TAGS = ['grab','equipment','wardrobe','food','marketing','course','bills','fun'];
+  const X_TAG_EMOJI = { grab:'🚗', equipment:'💄', wardrobe:'👗', food:'🍱', marketing:'📣', course:'🎓', bills:'📱', fun:'🎉', portfolio:'📸', other:'📦', adj:'⚖️' };
+  const X_TAGS = ['grab','equipment','wardrobe','food','marketing','course','bills','fun','other','adj'];
   const xCustom = t => xCustomTags.find(c => c.k === t);
   const xAllTags = () => X_TAGS.concat(xCustomTags.map(c => c.k));
   const xTagName = t => { const c = xCustom(t); return c ? c.label : (T()['xt_' + t] || t); };
