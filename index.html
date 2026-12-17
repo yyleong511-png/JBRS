@@ -7095,7 +7095,8 @@
                         + wesMonth(ym) + ptEntries.filter(e => ymOf(e.date) === ym).reduce((a,e) => a+(e.amount||0), 0);
   function clientStats(){
     const m = new Map();
-    docs.filter(d => !isVoid(d) && (d.client||'').trim()).forEach(d => {
+    // one job counts once: skip invoices already turned into a receipt, and receipts made for one installment
+    docs.filter(d => !isVoid(d) && !d.convertedToId && !d.fromPlan && (d.client||'').trim()).forEach(d => {
       const k = d.client.trim().toLowerCase();
       const c = m.get(k) || { name:d.client.trim(), count:0, first:d.date, last:d.date, total:0 };
       c.count++; c.total += d.total||0;
@@ -7471,17 +7472,24 @@
     const inSpan = ds => String(ds||'') >= span[0];
     // income by kind of work
     const kinds = {};
-    const addK = (k, a, d) => { const g = kinds[k] || (kinds[k] = { n:0, s:0, last:'' }); g.n++; g.s += a; if(d > g.last) g.last = d; };
-    docs.forEach(d => docMoney(d).filter(x => x.paid && inSpan(x.date)).forEach(x => addK(d.service || 'Other', x.a, x.date)));
+    const addK = (k, a, d, tr) => { const g = kinds[k] || (kinds[k] = { n:0, s:0, t:0, last:'' }); g.n++; g.s += a; g.t += tr || 0; if(d > g.last) g.last = d; };
+    // transport / Grab claims charged to the client inside a document's items
+    const TRANS = /grab|transport|travel|taxi|e-?hailing|交通|车费|车资|toll|parking|停车|petrol|mileage/i;
+    const docTrans = d => { const its = d.items || [], all = its.reduce((a,it) => a + num(it.qty) * num(it.price), 0);
+      const tr = its.filter(it => TRANS.test(it.desc || '')).reduce((a,it) => a + num(it.qty) * num(it.price), 0);
+      return all > 0 ? Math.min(1, tr / all) : 0; };
+    let transIn = 0;
+    docs.forEach(d => { const share = docTrans(d); docMoney(d).filter(x => x.paid && inSpan(x.date)).forEach(x => { const tr = x.a * share; transIn += tr; addK(d.service || 'Other', x.a, x.date, tr); }); });
     ptEntries.filter(e => e.paid && inSpan(ptPayDate(e))).forEach(e => addK('Part time · ' + ptCatOf(e).label, e.amount || 0, ptPayDate(e)));
     const wy = span.map(ym => ({ ym, pay: wesMonthPay(ym), min: wesEntries.filter(e => ymOf(e.date) === ym).reduce((a,e) => { const r = wesCalc(e); return a + (r ? r.work : 0); }, 0) })).filter(x => x.pay > 0 || x.min > 0);
-    out.push('', L ? '## 收入按工作类别' : '## Income by kind of work', L ? '| 类别 | 份数 | 总额 | 平均每份 | 最近一次 |' : '| Kind | Jobs | Total | Average | Latest |', '|---|---|---|---|---|');
-    Object.keys(kinds).sort((a,b) => kinds[b].s - kinds[a].s).forEach(k => out.push(`| ${k} | ${kinds[k].n} | ${m(kinds[k].s)} | ${m(kinds[k].s / kinds[k].n)} | ${kinds[k].last} |`));
+    out.push('', L ? '## 收入按工作类别' : '## Income by kind of work', L ? '| 类别 | 份数 | 总额 | 其中向客户收的交通费 | 平均每份（不含交通费） | 最近一次 |' : '| Kind | Jobs | Total | Of which transport charged | Average (without transport) | Latest |', '|---|---|---|---|---|---|');
+    Object.keys(kinds).sort((a,b) => kinds[b].s - kinds[a].s).forEach(k => out.push(`| ${k} | ${kinds[k].n} | ${m(kinds[k].s)} | ${m(kinds[k].t)} | ${m((kinds[k].s - kinds[k].t) / kinds[k].n)} | ${kinds[k].last} |`));
+    out.push('', L ? `单据里向客户收的交通费 / Grab claim 合计：${m(transIn)}（已包含在上面的收入里；份数按收款笔数算，分期会分开算）。` : `Transport / Grab claims charged to clients in documents: ${m(transIn)} (already inside the income above; jobs count payments, so installments count separately).`);
     if(wy.length) out.push('', L ? 'Wes 时薪（RM10/小时，没有扣 EPF）：' : 'Wes hourly (RM10/hour, no EPF deducted):', ...wy.map(x => `- ${x.ym}: ${Math.round(x.min / 6) / 10} h · ${m(x.pay)}`));
     // clients
     const cs = clientStats().sort((a,b) => b.total - a.total).slice(0, 25);
     if(cs.length){
-      out.push('', L ? '## 客户（单据）' : '## Clients (documents)', L ? '| 客户 | 单数 | 总额 | 第一次 | 最近一次 |' : '| Client | Jobs | Total | First | Latest |', '|---|---|---|---|---|');
+      out.push('', L ? '## 客户（单据）' : '## Clients (documents)', L ? '| 客户 | 工作次数 | 总额 | 第一次 | 最近一次 |' : '| Client | Jobs | Total | First | Latest |', '|---|---|---|---|---|');
       cs.forEach(c => out.push(`| ${nm(c.name)} | ${c.count} | ${m(c.total)} | ${c.first} | ${c.last} |`));
     }
     // still owed
@@ -7493,6 +7501,7 @@
     const xs = invEntries.filter(x => inSpan(x.date)), byTag = {};
     xs.forEach(x => { byTag[x.tag] = (byTag[x.tag] || 0) + (x.amount || 0); });
     out.push('', L ? '## 工作 / 投资支出（按类别）' : '## Work spending by category', ...Object.keys(byTag).sort((a,b) => byTag[b] - byTag[a]).map(t => `- ${xTagName(t)}: ${m(byTag[t])}`));
+    if(byTag.grab) out.push(L ? `- Grab 净支出：付出 ${m(byTag.grab)} − 向客户收回 ${m(transIn)} = ${m(byTag.grab - transIn)}（私人或 Wes 上班的车费没有客户付）` : `- Net Grab: paid ${m(byTag.grab)} − charged to clients ${m(transIn)} = ${m(byTag.grab - transIn)} (personal and Wes rides are not charged)`);
     const tracked = invEntries.filter(x => x.src).map(x => Object.assign({ x }, invReturn(x)));
     if(tracked.length) out.push('', L ? '有追踪回本的投资：' : 'Investments with payback tracked:', ...tracked.map(r => `- ${r.x.date} · ${r.x.note || xTagName(r.x.tag)} · ${m(r.x.amount)} → ${L ? '带来' : 'earned'} ${m(r.ret)} (${r.back ? (L ? '已回本' : 'paid back') : (L ? '未回本' : 'not yet')})`));
     if(xCustomTags.length){
