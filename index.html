@@ -1036,6 +1036,13 @@
           <div class="hc-desc" data-t="cardWardDesc">按这个月收入算出能花在衣服首饰上的钱，加入清单看会不会超支</div>
         </div>
       </button>
+      <button class="home-card wide" id="cardClaude">
+        <div class="hc-icon">🤖</div>
+        <div>
+          <div class="hc-title" data-t="cardAiTitle">导出给 Claude 分析</div>
+          <div class="hc-desc" data-t="cardAiDesc">把收入、支出、欠款、EPF 整理成一份总结，复制或下载后发给 Claude，请它帮你写进度报告和建议</div>
+        </div>
+      </button>
     </div>
   </section>
 
@@ -2013,6 +2020,7 @@
         <button class="ghost" id="btnCsv" data-t="btnCsv">导出 CSV</button>
         <button class="ghost" id="btnImport" data-t="btnImport">导入备份</button>
         <button class="ghost" id="btnRestoreBackup" data-t="btnRestoreBackup">恢复上次自动备份</button>
+        <button class="ghost" id="btnAiExport" data-t="cardAiTitle">导出给 Claude 分析</button>
       </div>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
     </div>
@@ -2082,7 +2090,7 @@
       mh_hint:'点任何一个月，可以看那个月的每一笔收入', mh_pick1:'点开始月份，再点结束月份', mh_pick2:'已选 {m}，再点结束月份（同一个月就再点一次）',
       mh_range:'{a} – {b}', mh_one:'{a}', mh_months:'共 {n} 个月', mh_now:'本月', mh_srcD:'单据', mh_srcW:'Wes', mh_srcP:'Part Time',
       mh_empty:'这段时间没有收入记录', mh_mon:'{y} 年 {m} 月', mh_monS:'{m}月',
-      cardWardTitle:'衣橱预算账本', cardWardDesc:'按这个月收入算出能花在衣服首饰上的钱，加入清单看会不会超支',
+      cardAiTitle:'🤖 导出给 Claude 分析', cardAiDesc:'把收入、支出、欠款、EPF 整理成一份总结，复制或下载后发给 Claude，请它帮你写进度报告和建议', ai_ask:'怎么导出给 Claude？', ai_copy:'📋 复制总结（含客户名字）', ai_copySub:'复制后打开 Claude，直接贴上发送', ai_copyAnon:'📋 复制总结（隐藏客户名字）', ai_copyAnonSub:'客户名字会变成「客户 A、客户 B」', ai_file:'📄 下载成文件', ai_fileSub:'下载 .md 文件，在 Claude 里按 ＋ 上传', ai_copied:'已复制 ✅ 打开 Claude 贴上就可以了', ai_fileDone:'已下载，在 Claude 对话里上传这个文件', cardWardTitle:'衣橱预算账本', cardWardDesc:'按这个月收入算出能花在衣服首饰上的钱，加入清单看会不会超支',
       hl_recv:'本月已收', hl_due:'未收款', hl_month:'本月总收入', hl_empty:'这里还没有记录',
       hl_wesMonth:'Wes 兼职 · {m}', hl_wesSub:'{n} 天 · {h}', hl_pt:'外接 Part Time', hl_noClient:'（没有客户名）',
       hl_paidOn:'{d} 收款', hl_inv:'发票', hl_rcp:'收据', hl_st_unpaid:'未付', hl_st_partial:'部分付款', hl_st_paid:'已付', hl_st_overdue:'逾期', hl_st_void:'已作废', hl_st_converted:'已开收据',
@@ -2428,7 +2436,7 @@
       mh_hint:'Tap a month to see every item in it', mh_pick1:'Tap a start month, then an end month', mh_pick2:'{m} selected — tap an end month (tap it again for one month)',
       mh_range:'{a} – {b}', mh_one:'{a}', mh_months:'{n} months', mh_now:'This month', mh_srcD:'Docs', mh_srcW:'Wes', mh_srcP:'Part time',
       mh_empty:'No income in this period', mh_mon:'{M} {y}', mh_monS:'{M}',
-      cardWardTitle:'Wardrobe Ledger', cardWardDesc:'Turn this month\'s income into a clothes & jewellery budget and check your wishlist',
+      cardAiTitle:'🤖 Export for Claude', cardAiDesc:'Turns your income, spending, debts and EPF into one summary to copy or download and send to Claude for a progress report and advice', ai_ask:'How to send it to Claude?', ai_copy:'📋 Copy summary (with client names)', ai_copySub:'Then open Claude and paste it', ai_copyAnon:'📋 Copy summary (hide client names)', ai_copyAnonSub:'Client names become Client A, Client B', ai_file:'📄 Download as a file', ai_fileSub:'Downloads a .md file — upload it in Claude with +', ai_copied:'Copied ✅ open Claude and paste', ai_fileDone:'Downloaded — upload this file in your Claude chat', cardWardTitle:'Wardrobe Ledger', cardWardDesc:'Turn this month\'s income into a clothes & jewellery budget and check your wishlist',
       hl_recv:'Received this month', hl_due:'Outstanding', hl_month:'Total income this month', hl_empty:'Nothing here yet',
       hl_wesMonth:'Wes Part Time · {m}', hl_wesSub:'{n} days · {h}', hl_pt:'Outside Part Time', hl_noClient:'(no client name)',
       hl_paidOn:'paid {d}', hl_inv:'Invoice', hl_rcp:'Receipt', hl_st_unpaid:'Unpaid', hl_st_partial:'Partially paid', hl_st_paid:'Paid', hl_st_overdue:'Overdue', hl_st_void:'Void', hl_st_converted:'Receipt issued',
@@ -7429,6 +7437,94 @@
     };
     $('sheetWrap').hidden = false;
   }
+  // ============================================================
+  // 🤖 export a readable summary of everything for Claude to analyse
+  // (no bank account, IC, phone, email or address; client names optional)
+  // ============================================================
+  function aiExportText(hideNames){
+    const L = lang === 'zh', r2 = v => Math.round(v * 100) / 100, m = v => 'RM ' + money.format(r2(v));
+    const months = lastMonths(12).reverse();   // oldest → newest
+    const first = months.find(ym => { const t = sourceTotals(ds => String(ds||'').startsWith(ym)); return t.recv + t.due > 0 || invEntries.some(x => ymOf(x.date) === ym) || personalEntries.some(x => ymOf(x.date) === ym); }) || months[months.length - 1];
+    const span = months.slice(months.indexOf(first));
+    const names = {}; let ni = 0;
+    const nm = c => { c = String(c || '').trim() || '—'; if(!hideNames) return c; return names[c] || (names[c] = (L ? '客户 ' : 'Client ') + String.fromCharCode(65 + (ni++ % 26)) + (ni > 26 ? Math.floor((ni - 1) / 26) : '')); };
+    const out = [];
+    out.push(L ? `# Jesse L Backstage 资料总结（导出日期 ${todayStr()}）` : `# Jesse L Backstage summary (exported ${todayStr()})`);
+    out.push(L ? '我是马来西亚的自由业者（模特、化妆师、内容创作），另外在 Wes 做时薪兼职。以下是我记账 App 里的资料整理。金额都是马币 RM。'
+               : 'I am a freelancer in Malaysia (model, makeup artist, content creator) and also work hourly part time at Wes. Below is a summary from my bookkeeping app. All amounts are in RM.');
+    out.push('', L ? '## 请帮我分析' : '## What I would like', L
+      ? '请帮我写一份进度报告：1) 这几个月的工作进度和收入趋势；2) 哪类工作最值得做、单价最高；3) 注意事项（欠款、未收款、开销过高的地方）；4) 该继续投资的地方；5) 该放手或减少的地方；6) 下个月具体可以做的 3–5 件事。请用中文，简单易懂。'
+      : 'Please write a progress report: 1) my work progress and income trend over these months; 2) which kinds of work are most worth doing and pay best; 3) things to watch (debts, unpaid money, high spending); 4) where to keep investing; 5) what to let go of or cut back; 6) 3–5 concrete things to do next month.');
+    // monthly overview
+    out.push('', L ? '## 每月概况' : '## Month by month',
+      L ? '| 月份 | 已收（单据 / Wes / Part Time） | 未收 | 工作支出 | 个人开销（固定 / 其他） | 剩下 |' : '| Month | Received (documents / Wes / part time) | Owed | Work spending | Personal (fixed / other) | Left |',
+      '|---|---|---|---|---|---|');
+    span.forEach(ym => {
+      const t = sourceTotals(ds => String(ds||'').startsWith(ym));
+      const work = invEntries.filter(x => ymOf(x.date) === ym).reduce((a,x) => a + (x.amount||0), 0);
+      const per = personalEntries.filter(x => ymOf(x.date) === ym);
+      const rentIn = per.filter(x => perType(x.type).dir === 'in').reduce((a,x) => a + (x.amount||0), 0);
+      const pOut = per.filter(x => perType(x.type).dir === 'out');
+      const fixed = pOut.filter(perEntryFixed).reduce((a,x) => a + (x.amount||0), 0), other = pOut.reduce((a,x) => a + (x.amount||0), 0) - fixed;
+      out.push(`| ${ym} | ${m(t.recv)} (${m(t.dRecv)} / ${m(t.wRecv)} / ${m(t.pRecv)})${rentIn ? (L ? ' + 租金 ' : ' + rent ') + m(rentIn) : ''} | ${m(t.due)} | ${m(work)} | ${m(fixed)} / ${m(other)} | ${m(t.recv + rentIn - work - fixed - other)} |`);
+    });
+    const inSpan = ds => String(ds||'') >= span[0];
+    // income by kind of work
+    const kinds = {};
+    const addK = (k, a, d) => { const g = kinds[k] || (kinds[k] = { n:0, s:0, last:'' }); g.n++; g.s += a; if(d > g.last) g.last = d; };
+    docs.forEach(d => docMoney(d).filter(x => x.paid && inSpan(x.date)).forEach(x => addK(d.service || 'Other', x.a, x.date)));
+    ptEntries.filter(e => e.paid && inSpan(ptPayDate(e))).forEach(e => addK('Part time · ' + ptCatOf(e).label, e.amount || 0, ptPayDate(e)));
+    const wy = span.map(ym => ({ ym, pay: wesMonthPay(ym), min: wesEntries.filter(e => ymOf(e.date) === ym).reduce((a,e) => { const r = wesCalc(e); return a + (r ? r.work : 0); }, 0) })).filter(x => x.pay > 0 || x.min > 0);
+    out.push('', L ? '## 收入按工作类别' : '## Income by kind of work', L ? '| 类别 | 份数 | 总额 | 平均每份 | 最近一次 |' : '| Kind | Jobs | Total | Average | Latest |', '|---|---|---|---|---|');
+    Object.keys(kinds).sort((a,b) => kinds[b].s - kinds[a].s).forEach(k => out.push(`| ${k} | ${kinds[k].n} | ${m(kinds[k].s)} | ${m(kinds[k].s / kinds[k].n)} | ${kinds[k].last} |`));
+    if(wy.length) out.push('', L ? 'Wes 时薪（RM10/小时，没有扣 EPF）：' : 'Wes hourly (RM10/hour, no EPF deducted):', ...wy.map(x => `- ${x.ym}: ${Math.round(x.min / 6) / 10} h · ${m(x.pay)}`));
+    // clients
+    const cs = clientStats().sort((a,b) => b.total - a.total).slice(0, 25);
+    if(cs.length){
+      out.push('', L ? '## 客户（单据）' : '## Clients (documents)', L ? '| 客户 | 单数 | 总额 | 第一次 | 最近一次 |' : '| Client | Jobs | Total | First | Latest |', '|---|---|---|---|---|');
+      cs.forEach(c => out.push(`| ${nm(c.name)} | ${c.count} | ${m(c.total)} | ${c.first} | ${c.last} |`));
+    }
+    // still owed
+    const owed = [];
+    docs.forEach(d => docMoney(d).filter(x => !x.paid).forEach(x => owed.push(`- ${nm(d.client)} · ${d.no} · ${m(x.a)} · ${L ? '日期' : 'date'} ${x.date}${d.dueDate ? (L ? ' · 到期 ' : ' · due ') + d.dueDate : ''}`)));
+    ptEntries.filter(e => !e.paid).forEach(e => owed.push(`- Part time · ${String(e.note||'').split('\n')[0].slice(0,40)} · ${m(e.amount||0)} · ${e.date}`));
+    out.push('', L ? '## 还没收到的钱' : '## Money still owed to me', ...(owed.length ? owed : [L ? '- 没有' : '- none']));
+    // spending
+    const xs = invEntries.filter(x => inSpan(x.date)), byTag = {};
+    xs.forEach(x => { byTag[x.tag] = (byTag[x.tag] || 0) + (x.amount || 0); });
+    out.push('', L ? '## 工作 / 投资支出（按类别）' : '## Work spending by category', ...Object.keys(byTag).sort((a,b) => byTag[b] - byTag[a]).map(t => `- ${xTagName(t)}: ${m(byTag[t])}`));
+    const tracked = invEntries.filter(x => x.src).map(x => Object.assign({ x }, invReturn(x)));
+    if(tracked.length) out.push('', L ? '有追踪回本的投资：' : 'Investments with payback tracked:', ...tracked.map(r => `- ${r.x.date} · ${r.x.note || xTagName(r.x.tag)} · ${m(r.x.amount)} → ${L ? '带来' : 'earned'} ${m(r.ret)} (${r.back ? (L ? '已回本' : 'paid back') : (L ? '未回本' : 'not yet')})`));
+    if(xCustomTags.length){
+      out.push('', L ? '自定义项目（收入 / 花费 / 净赚）：' : 'Custom projects (income / spent / net):');
+      xCustomTags.forEach(c => { const p = projStats(c, span[0], ''); out.push(`- ${c.label}: ${m(p.income)} / ${m(p.spent)} / ${m(p.net)}`); });
+    }
+    const pt = {}; personalEntries.filter(x => inSpan(x.date) && perType(x.type).dir === 'out').forEach(x => { const k = perLabel(x.type) + (perEntryFixed(x) ? (L ? '（固定）' : ' (fixed)') : ''); pt[k] = (pt[k] || 0) + (x.amount || 0); });
+    out.push('', L ? '## 个人开销（按类别）' : '## Personal spending by category', ...Object.keys(pt).sort((a,b) => pt[b] - pt[a]).map(k => `- ${k}: ${m(pt[k])}`));
+    // money position
+    out.push('', L ? '## 钱包、欠款、EPF' : '## Wallets, debts, EPF');
+    wallets.forEach(w => { const b = walletBal(w); out.push(`- ${w.name}: ${w.credit ? (L ? '欠 ' : 'owe ') + m(Math.max(0, -b)) : m(b)}`); });
+    debts.forEach(d => out.push(`- ${L ? '私人欠款' : 'Private loan'} ${hideNames ? (L ? '（对方）' : '(lender)') : d.name}: ${L ? '原本' : 'total'} ${m(d.total)} · ${L ? '已还' : 'repaid'} ${m(debtPaid(d))} · ${L ? '还欠' : 'left'} ${m(debtLeft(d))}`));
+    const y = String(new Date().getFullYear()), epfY = personalEntries.filter(x => x.type === 'epf' && String(x.date||'').startsWith(y)).reduce((a,x) => a + (x.amount||0), 0);
+    out.push(`- EPF ${y}: ${m(epfY)} ${L ? '（自愿 i-Saraan，每月建议存收入的 ' : '(voluntary i-Saraan, suggested '}${epfCfg.rate}%${L ? '）' : ' of income)'}`);
+    if(fin.savings || fin.expense) out.push(`- ${L ? '存款' : 'Savings'} ${m(fin.savings)} · ${L ? '每月生活开销' : 'monthly living costs'} ${m(fin.expense)}`);
+    if(fin.recurring.length) out.push(`- ${L ? '长期客户每月' : 'Retainers per month'}: ${fin.recurring.map(r => `${nm(r.name)} ${m(r.amount)}`).join(', ')}`);
+    out.push('', L ? '（这份总结不含银行账号、IC、电话、电邮和地址。）' : '(This summary leaves out bank account, IC, phone, email and addresses.)');
+    return out.join('\n');
+  }
+  function aiExport(){
+    askSheet(T().ai_ask, [
+      { value:'copy', label:T().ai_copy, sub:T().ai_copySub },
+      { value:'copyAnon', label:T().ai_copyAnon, sub:T().ai_copyAnonSub },
+      { value:'file', label:T().ai_file, sub:T().ai_fileSub }
+    ], v => {
+      const txt = aiExportText(v === 'copyAnon');
+      if(v === 'file'){ download(`jl-backstage-summary-${todayStr()}.md`, txt, 'text/markdown'); toast(T().ai_fileDone); return; }
+      copyText(txt); setTimeout(() => toast(T().ai_copied), 300);
+    });
+  }
+  $('cardClaude').addEventListener('click', aiExport);
+  $('btnAiExport').addEventListener('click', aiExport);
   // wardrobe ledger is its own page; hand it this month's received money as the income
   $('cardWardrobe').addEventListener('click', () => {
     const now = new Date();
