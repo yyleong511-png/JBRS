@@ -1776,7 +1776,7 @@
         <button type="button" class="cal-nav" id="perNext">›</button>
       </div>
       <div class="sa-sum" style="margin-top:12px;">
-        <div><small data-t="per_s_in">本月收入</small><b class="pos" id="perIn">RM 0</b></div>
+        <div><small data-t="per_s_in">工作收入</small><b class="pos" id="perIn">RM 0</b></div>
         <div><small data-t="per_s_out">付出去</small><b class="neg" id="perOut">RM 0</b></div>
         <div><small data-t="per_s_net">净额</small><b id="perNet">RM 0</b></div>
       </div>
@@ -2118,8 +2118,8 @@
       h_internal:'内部记录（不会印在单据上）', l_cost:'支出 / 车费 (RM)', l_costNote:'支出说明',
       costNotePh:'例如：Grab 车费、化妆品材料',
       cardPerTitle:'个人开销', cardPerDesc:'房租、水电、食物、娱乐，和收到的租金放在一起看，每笔都可以选用哪个钱包付或收', title_personal:'个人开销',
-      per_s_in:'本月收入', per_s_out:'付出去', per_s_net:'净额', per_new:'记一笔', per_edit:'修改这一笔', per_note_ph:'例如：11 月房租 / 租客 Amy / TNB 10 月账单',
-      per_life:'本月收入 = 工作赚的 {w}（单据 + Wes + Part Time）+ 租金 {r}；减个人开销 {o}，剩下 {l}', per_l_walletIn:'钱进了哪个钱包', per_notYet:'这个月还没记', per_empty:'这个月还没有记录',
+      per_s_in:'工作收入', per_s_out:'付出去', per_s_net:'净额', per_new:'记一笔', per_edit:'修改这一笔', per_note_ph:'例如：11 月房租 / 租客 Amy / TNB 10 月账单',
+      per_life:'本月收入 = 工作赚的 {w}（单据 + Wes + Part Time，租金不算收入）；减个人开销 {o}，剩下 {l}', per_poolL:'🏠 分租结算（租金只是用来付房租和租客水电）', per_poolCalc:'收租 {i} − 房租 {r} − 电费 {e} − 水费 {w}', per_poolShort:'不够的 {x} 才算你的开销（房租）', per_poolOver:'多出来的 {x} 是结余，不算收入，但会加进剩下的钱', per_poolTag:'· 分租结算', per_l_walletIn:'钱进了哪个钱包', per_notYet:'这个月还没记', per_empty:'这个月还没有记录',
       per_t_rentin:'收到租金', per_t_rent:'房租', per_t_elec:'电费', per_t_water:'水费', per_t_net:'网络', per_t_phone:'手机费', per_t_food:'食物', per_t_fun:'娱乐', per_t_living:'生活用品', per_t_insurance:'保险', per_t_medical:'医疗 / 牙医', per_addType:'＋ 自定义', per_addAsk:'新类别的名字（例如：牙医、健身房、保险）', per_addFixedAsk:'「{c}」是每个月都要付的固定开销吗？\n（确定 = 是，取消 = 不是）', per_typeEditHint:'再点一下这个类别可以改名或删除', per_fixedL:'📌 固定开销（每个月都要付）', per_fixedSub:'打勾的会列进每月固定开销清单，没记到就会提醒你', per_fixedPill:'固定', per_fixedSum:'固定开销 {f} · 其他 {o}', per_t_epf:'存 EPF', per_t_debt:'还私人欠款', debt_h:'💳 私人欠款', debt_clear:'还清了', debt_prog:'原本欠 {t} · 已还 {p}', debt_paidM:'✅ 这个月已还 {x}',
       debt_opt1:'推荐还款数目：', debt_opt1Sub:'打勾 = 已经还了这个数目', debt_sugDone:'这个月的推荐数目已经还了 👍 有余钱可以用下面多还', debt_opt1Rest:'本月推荐共 {s}，这是还差的；打勾 = 已还', debt_opt2:'另外还款数额：', debt_opt2Sub:'先填数目，再打勾 = 已经还了这个数目', debt_ownPh:'输入还了多少', debt_ownNeed:'先填还了多少，再打勾',
       debt_from:'从哪个户口还：', debt_why:'AI 分析：为什么推荐这个数目？', debt_a1:'这个月收到 {i}，已花 {s}（不算 EPF 和还款），剩 {f}',
@@ -2464,8 +2464,8 @@
       h_internal:'Internal Notes (not printed)', l_cost:'Cost / Transport (RM)', l_costNote:'Expense Note',
       costNotePh:'e.g. Grab fare, makeup supplies',
       cardPerTitle:'Personal', cardPerDesc:'Rent, electricity, water and the rent you collect in one place — each linked to a wallet', title_personal:'Personal',
-      per_s_in:'Income', per_s_out:'Paid out', per_s_net:'Net', per_new:'Log one', per_edit:'Edit entry', per_note_ph:'e.g. November rent / tenant Amy / TNB October bill',
-      per_life:'Income this month = work {w} (documents + Wes + part time) + rent {r}; minus personal {o}, leaves {l}', per_l_walletIn:'Which wallet did it go into', per_notYet:'not logged yet', per_empty:'Nothing logged this month',
+      per_s_in:'Work income', per_s_out:'Paid out', per_s_net:'Net', per_new:'Log one', per_edit:'Edit entry', per_note_ph:'e.g. November rent / tenant Amy / TNB October bill',
+      per_life:'Income this month = work {w} (documents + Wes + part time; rent is not income); minus personal {o}, leaves {l}', per_poolL:'🏠 Sublet (rent collected only pays the house rent and the tenant\'s utilities)', per_poolCalc:'rent collected {i} − rent {r} − electricity {e} − water {w}', per_poolShort:'only the {x} shortfall is your cost (rent)', per_poolOver:'the extra {x} is a surplus — not income, but added to what is left', per_poolTag:'· sublet', per_l_walletIn:'Which wallet did it go into', per_notYet:'not logged yet', per_empty:'Nothing logged this month',
       per_t_rentin:'Rent collected', per_t_rent:'Rent', per_t_elec:'Electricity', per_t_water:'Water', per_t_net:'Internet', per_t_phone:'Phone', per_t_food:'Food', per_t_fun:'Fun', per_t_living:'Household', per_t_insurance:'Insurance', per_t_medical:'Medical / Dentist', per_addType:'+ Custom', per_addAsk:'Name of the new type (e.g. Dentist, Gym, Insurance)', per_addFixedAsk:'Is "{c}" a fixed cost you pay every month?\n(OK = yes, Cancel = no)', per_typeEditHint:'Tap this type again to rename or delete it', per_fixedL:'📌 Fixed cost (paid every month)', per_fixedSub:'Ticked ones go on the monthly fixed-cost checklist so you notice what is not logged yet', per_fixedPill:'fixed', per_fixedSum:'Fixed costs {f} · other {o}', per_t_epf:'EPF savings', per_t_debt:'Loan repayment', debt_h:'💳 Private loans', debt_clear:'Paid off', debt_prog:'Owed {t} · repaid {p}', debt_paidM:'✅ Repaid {x} this month',
       debt_opt1:'Suggested repayment:', debt_opt1Sub:'Tick = you have paid this amount', debt_sugDone:'This month\'s suggestion is paid 👍 pay extra below if you can', debt_opt1Rest:'Suggested {s} this month — this is what is left; tick = paid', debt_opt2:'Other amount:', debt_opt2Sub:'Type the amount, then tick = you have paid it', debt_ownPh:'Amount you paid', debt_ownNeed:'Type how much you paid first, then tick',
       debt_from:'Paid from:', debt_why:'AI analysis: why this amount?', debt_a1:'Received {i} this month, spent {s} (EPF and repayments left out), {f} left',
@@ -6686,24 +6686,41 @@
     $('perFormTitle').textContent = T().per_new; $('perSave').textContent = T().xSave; $('perCancel').style.display = 'none';
     perRenderForm();
   }
+  // ---------- sublet: rent collected covers the house rent + the tenant's electricity / water ----------
+  // only the gap counts: short = her own rent expense; over = a small surplus (not counted as income)
+  const RENT_POOL = ['rent','elec','water'];
+  function perMonth(inM){
+    const list = personalEntries.filter(x => inM(x.date));
+    const rentIn = list.filter(x => x.type === 'rentin').reduce((a,x) => a + (x.amount||0), 0);
+    const poolOut = list.filter(x => RENT_POOL.includes(x.type)).reduce((a,x) => a + (x.amount||0), 0);
+    const net = Math.round((rentIn - poolOut) * 100) / 100;
+    const poolCost = Math.max(0, -net), poolGain = Math.max(0, net);
+    const others = list.filter(x => perType(x.type).dir === 'out' && !RENT_POOL.includes(x.type));
+    const otherOut = others.reduce((a,x) => a + (x.amount||0), 0);
+    const fixedOther = others.filter(perEntryFixed).reduce((a,x) => a + (x.amount||0), 0);
+    return { list, rentIn, poolOut, net, poolCost, poolGain, otherOut,
+      out: otherOut + poolCost, fixed: fixedOther + poolCost, other: otherOut - fixedOther,
+      byType: k => list.filter(x => x.type === k).reduce((a,x) => a + (x.amount||0), 0) };
+  }
   function renderPersonal(){
     $('perTitle').textContent = monthTitle(PER.month);
     const list = personalEntries.filter(x => String(x.date || '').startsWith(PER.month)).sort((a,b) => (b.date||'').localeCompare(a.date||''));
-    const inn = list.filter(x => perType(x.type).dir === 'in').reduce((a,x) => a+(x.amount||0), 0);
-    const out = list.filter(x => perType(x.type).dir === 'out').reduce((a,x) => a+(x.amount||0), 0);
-    // income = everything earned this month (documents, Wes, part time) + rent collected
-    const work = sourceTotals(ds => String(ds || '').startsWith(PER.month)).recv, left = work + inn - out;
-    $('perIn').textContent = fmtShort(work + inn); $('perOut').textContent = fmtShort(out);
+    const pm = perMonth(ds => String(ds || '').startsWith(PER.month)), out = pm.out;
+    // income = only what she earned (documents, Wes, part time); rent collected just covers the house
+    const work = sourceTotals(ds => String(ds || '').startsWith(PER.month)).recv, left = work + pm.poolGain - out;
+    $('perIn').textContent = fmtShort(work); $('perOut').textContent = fmtShort(out);
     $('perNet').textContent = fmtShort(left); $('perNet').className = left >= 0 ? 'pos' : 'neg';
-    $('perLife').innerHTML = T().per_life.replace('{w}', esc(fmt(work))).replace('{r}', esc(fmt(inn))).replace('{o}', esc(fmt(out)))
-      .replace('{l}', `<b style="color:${left >= 0 ? 'var(--green)' : 'var(--loss)'}">${esc(fmt(left))}</b>`);
+    const pool = pm.rentIn || pm.poolOut ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;">${esc(T().per_poolL)}<br>${esc(T().per_poolCalc.replace('{i}', fmt(pm.rentIn)).replace('{r}', fmt(pm.byType('rent'))).replace('{e}', fmt(pm.byType('elec'))).replace('{w}', fmt(pm.byType('water'))))}
+      = <b style="color:${pm.net < 0 ? 'var(--loss)' : 'var(--green)'}">${pm.net < 0 ? '− ' : '+ '}${esc(fmt(Math.abs(pm.net)))}</b><br><small style="color:var(--ink-soft)">${esc(pm.net < 0 ? T().per_poolShort.replace('{x}', fmt(pm.poolCost)) : T().per_poolOver.replace('{x}', fmt(pm.poolGain)))}</small></div>` : '';
+    $('perLife').innerHTML = T().per_life.replace('{w}', esc(fmt(work))).replace('{o}', esc(fmt(out)))
+      .replace('{l}', `<b style="color:${left >= 0 ? 'var(--green)' : 'var(--loss)'}">${esc(fmt(left))}</b>`) + pool;
     // this month's checklist: rent received and every fixed monthly cost
     const sum = k => list.filter(x => x.type === k).reduce((a,x) => a+(x.amount||0), 0);
-    const fixedOut = list.filter(x => perType(x.type).dir === 'out' && perEntryFixed(x)).reduce((a,x) => a+(x.amount||0), 0);
+    const fixedOut = pm.fixed;
     const keys = ['rentin'].concat(perAllTypes().filter(t => t.dir === 'out' && (perIsFixed(t.k) || list.some(x => x.type === t.k && perEntryFixed(x)))).map(t => t.k));
     $('perCheck').innerHTML = `<div style="font-size:12.5px;color:var(--ink-soft);margin-top:10px;">${esc(T().per_fixedSum.replace('{f}', fmt(fixedOut)).replace('{o}', fmt(out - fixedOut)))}</div>
       <div style="margin-top:4px;">${keys.map(k => { const v = sum(k);
-      return `<div class="wl-tx"><div class="t">${esc(perLabel(k))}${k !== 'rentin' ? ' <small style="display:inline;color:var(--ink-mute)">📌</small>' : ''}</div><span class="a ${v ? (k === 'rentin' ? 'in' : 'out') : 'mv'}">${v ? '✓ ' + fmt(v) : esc(T().per_notYet)}</span></div>`; }).join('')}</div>`;
+      return `<div class="wl-tx"><div class="t">${esc(perLabel(k))}${k !== 'rentin' ? ' <small style="display:inline;color:var(--ink-mute)">📌</small>' : ''}${RENT_POOL.includes(k) || k === 'rentin' ? ` <small style="display:inline;color:var(--ink-mute)">${esc(T().per_poolTag)}</small>` : ''}</div><span class="a ${v ? (k === 'rentin' ? 'in' : 'out') : 'mv'}">${v ? '✓ ' + fmt(v) : esc(T().per_notYet)}</span></div>`; }).join('')}</div>`;
     const wname = id => (wallets.find(w => w.id === id) || {}).name || '';
     $('perList').innerHTML = list.length ? list.map(x => {
       const inc = perType(x.type).dir === 'in';
@@ -7268,7 +7285,7 @@
     const now = new Date(), ym = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
     const inM = ds => String(ds || '').startsWith(ym);
     const income = sourceTotals(inM).recv;
-    const spentPer = personalEntries.filter(x => inM(x.date) && perType(x.type).dir === 'out' && x.type !== 'debt' && x.type !== 'epf').reduce((a, x) => a + (x.amount || 0), 0);
+    const spentPer = perMonth(inM).out - personalEntries.filter(x => inM(x.date) && (x.type === 'debt' || x.type === 'epf')).reduce((a, x) => a + (x.amount || 0), 0);
     const spentWork = invEntries.filter(x => inM(x.date)).reduce((a, x) => a + (x.amount || 0), 0);
     const spent = spentPer + spentWork, free = income - spent;
     const pct = d.pct || 30, left = debtLeft(d);
@@ -7375,10 +7392,7 @@
     // this month's total income = received + still owed, from every source
     const m = sourceTotals(ds => inRange(ds, mStart, mEnd));
     $('hsMonth').textContent = fmtShort(m.recv + m.due);
-    const perM = personalEntries.filter(x => inRange(x.date, mStart, mEnd));
-    const perOut = perM.filter(x => perType(x.type).dir === 'out').reduce((a,x) => a+(x.amount||0), 0);
-    const perIn = perM.filter(x => perType(x.type).dir === 'in').reduce((a,x) => a+(x.amount||0), 0);
-    $('hsMonth').textContent = fmtShort(m.recv + m.due + perIn);
+    const perOut = perMonth(ds => inRange(ds, mStart, mEnd)).out;   // rent collected is not income; only the sublet gap is a cost
     $('hsSpend').textContent = '− ' + fmtShort(invEntries.filter(x => inRange(x.date, mStart, mEnd)).reduce((a,x) => a+(x.amount||0), 0) + perOut);
     const wb = walletShown();
     $('hcWalBal').textContent = wallets.length ? fmtShort(wb) : '';
@@ -7463,11 +7477,8 @@
     span.forEach(ym => {
       const t = sourceTotals(ds => String(ds||'').startsWith(ym));
       const work = invEntries.filter(x => ymOf(x.date) === ym).reduce((a,x) => a + (x.amount||0), 0);
-      const per = personalEntries.filter(x => ymOf(x.date) === ym);
-      const rentIn = per.filter(x => perType(x.type).dir === 'in').reduce((a,x) => a + (x.amount||0), 0);
-      const pOut = per.filter(x => perType(x.type).dir === 'out');
-      const fixed = pOut.filter(perEntryFixed).reduce((a,x) => a + (x.amount||0), 0), other = pOut.reduce((a,x) => a + (x.amount||0), 0) - fixed;
-      out.push(`| ${ym} | ${m(t.recv)} (${m(t.dRecv)} / ${m(t.wRecv)} / ${m(t.pRecv)})${rentIn ? (L ? ' + 租金 ' : ' + rent ') + m(rentIn) : ''} | ${m(t.due)} | ${m(work)} | ${m(fixed)} / ${m(other)} | ${m(t.recv + rentIn - work - fixed - other)} |`);
+      const pm = perMonth(ds => ymOf(ds) === ym);
+      out.push(`| ${ym} | ${m(t.recv)} (${m(t.dRecv)} / ${m(t.wRecv)} / ${m(t.pRecv)}) | ${m(t.due)} | ${m(work)} | ${m(pm.fixed)} / ${m(pm.other)} | ${m(t.recv + pm.poolGain - work - pm.out)} |`);
     });
     const inSpan = ds => String(ds||'') >= span[0];
     // income by kind of work
@@ -7508,7 +7519,12 @@
       out.push('', L ? '自定义项目（收入 / 花费 / 净赚）：' : 'Custom projects (income / spent / net):');
       xCustomTags.forEach(c => { const p = projStats(c, span[0], ''); out.push(`- ${c.label}: ${m(p.income)} / ${m(p.spent)} / ${m(p.net)}`); });
     }
-    const pt = {}; personalEntries.filter(x => inSpan(x.date) && perType(x.type).dir === 'out').forEach(x => { const k = perLabel(x.type) + (perEntryFixed(x) ? (L ? '（固定）' : ' (fixed)') : ''); pt[k] = (pt[k] || 0) + (x.amount || 0); });
+    // sublet: rent collected covers the house rent + the tenant's electricity / water; only the gap is hers
+    const pmS = perMonth(inSpan);
+    out.push('', L ? '## 分租结算（不算收入）' : '## Sublet (not counted as income)', L
+      ? `我收租客租金，用来付整间屋的房租和租客的电费、水费；只有不够的差价才算我的开销。这段时间：收租 ${m(pmS.rentIn)} − 房租 ${m(pmS.byType('rent'))} − 电费 ${m(pmS.byType('elec'))} − 水费 ${m(pmS.byType('water'))} = ${pmS.net < 0 ? '−' : '+'}${m(Math.abs(pmS.net))}${pmS.net < 0 ? '（算进我的房租开销）' : '（小结余）'}。`
+      : `I collect rent from a tenant to pay the whole house rent plus the tenant's electricity and water; only a shortfall is my cost. This period: rent collected ${m(pmS.rentIn)} − rent ${m(pmS.byType('rent'))} − electricity ${m(pmS.byType('elec'))} − water ${m(pmS.byType('water'))} = ${pmS.net < 0 ? '−' : '+'}${m(Math.abs(pmS.net))}.`);
+    const pt = {}; personalEntries.filter(x => inSpan(x.date) && perType(x.type).dir === 'out' && !RENT_POOL.includes(x.type)).forEach(x => { const k = perLabel(x.type) + (perEntryFixed(x) ? (L ? '（固定）' : ' (fixed)') : ''); pt[k] = (pt[k] || 0) + (x.amount || 0); });
     out.push('', L ? '## 个人开销（按类别）' : '## Personal spending by category', ...Object.keys(pt).sort((a,b) => pt[b] - pt[a]).map(k => `- ${k}: ${m(pt[k])}`));
     // money position
     out.push('', L ? '## 钱包、欠款、EPF' : '## Wallets, debts, EPF');
